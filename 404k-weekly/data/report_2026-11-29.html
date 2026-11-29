@@ -1,0 +1,1783 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404K 持仓情报周报 | 2026-11-29</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="华尔街之鹰">
+<meta property="og:title" content="404K 持仓情报周报 | 2026-11-29">
+<meta property="og:description" content="404K 持仓情报周报 2026-11-29 - 持仓标的一周动态、价格数据时间序列与投行评级台账">
+<meta property="og:image" content="https://reports.xiaoyiyi.wang/assets/og-share.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:url" content="https://reports.xiaoyiyi.wang/404k-weekly/data/report_2026-11-29.html">
+<meta itemprop="name" content="404K 持仓情报周报 | 2026-11-29">
+<meta itemprop="description" content="404K 持仓情报周报 2026-11-29 - 持仓标的一周动态、价格数据时间序列与投行评级台账">
+<meta itemprop="image" content="https://reports.xiaoyiyi.wang/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#030712;--card-bg:rgba(15,23,42,.72);--card-solid:#0d1117;
+  --blue:#60a5fa;--cyan:#22d3ee;--purple:#a78bfa;--gold:#fbbf24;
+  --green:#34d399;--red:#f87171;--pink:#f472b6;--yellow:#facc15;--gray:#64748b;
+  --text:#f1f5f9;--text-dim:#64748b;--text-mid:#94a3b8;
+  --border:rgba(148,163,184,.1);--border-hi:rgba(148,163,184,.22);
+  --ease-out-quint:cubic-bezier(.23,1,.32,1);
+  --up:#f87171;--down:#4ade80;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','SF Pro Display','Microsoft YaHei',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  line-height:1.75;font-size:15px;
+}
+/* 背景光晕 */
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% -5%,rgba(96,165,250,.09),transparent 55%),
+    radial-gradient(ellipse at 85% 15%,rgba(167,139,250,.07),transparent 50%),
+    radial-gradient(ellipse at 50% 110%,rgba(52,211,153,.05),transparent 55%);
+}
+/* 扫描线 */
+.scan{
+  position:fixed;left:0;width:100%;height:1px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(34,211,238,.35),transparent);
+  animation:scanDown 8s linear infinite;
+}
+@keyframes scanDown{0%{top:-1px;opacity:0}3%{opacity:1}97%{opacity:1}100%{top:100%;opacity:0}}
+/* 阅读进度条 */
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--gold));
+  box-shadow:0 0 8px rgba(34,211,238,.5);
+}
+/* 页面容器 */
+.page{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:26px 18px 60px}
+/* Hero */
+.hero{text-align:center;padding:8px 0 20px;animation:enterUp .7s var(--ease-out-quint) .05s both}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:100px;
+  background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.18);
+  font-size:.62em;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;
+}
+.hero-badge .blink{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.hero h1{
+  font-size:clamp(1.45em,5.5vw,2em);font-weight:800;line-height:1.2;
+  letter-spacing:-.03em;margin:12px 0 6px;color:#f0f6fc;
+  text-shadow:0 0 30px rgba(96,165,250,.4);
+}
+.hero .hero-line{width:130px;height:3px;margin:10px auto 0;border-radius:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple),var(--pink));}
+.hero .sub{font-size:.8em;color:var(--text-dim);letter-spacing:.08em;margin-bottom:12px}
+.hero .meta-line{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero .chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;
+  background:var(--card-bg);border:1px solid var(--border);color:var(--text-mid);
+  font-size:.72em;font-weight:600;
+}
+.hero .chip.hl{border-color:rgba(240,185,11,.35);color:var(--gold);background:rgba(240,185,11,.07)}
+@keyframes enterUp{from{transform:translateY(16px)}to{transform:translateY(0)}}
+/* TOC */
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 20px;
+  animation:enterUp .5s var(--ease-out-quint) .3s both;
+}
+.toc a{
+  color:var(--blue);background:var(--card-bg);border:1px solid var(--border);
+  padding:5px 14px;border-radius:100px;font-size:.8em;text-decoration:none;
+  transition:all .2s ease;
+}
+.toc a:hover{border-color:var(--blue);background:rgba(96,165,250,.1);color:#93c5fd}
+/* 工具栏（返回 + 前后篇） */
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:18px;flex-wrap:wrap;
+  animation:enterUp .5s var(--ease-out-quint) .35s both;
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:4px;font-size:.78em;color:var(--text-dim);
+  text-decoration:none;padding:7px 14px;border-radius:10px;
+  background:var(--card-bg);border:1px solid var(--border);transition:all .2s;
+}
+.back-link:hover{color:var(--cyan);border-color:rgba(34,211,238,.4)}
+.nav-arrows{display:flex;gap:8px}
+.nav-arrow{
+  font-size:.74em;color:var(--text-mid);text-decoration:none;padding:7px 12px;
+  border-radius:10px;background:var(--card-bg);border:1px solid var(--border);
+  transition:all .2s;
+}
+.nav-arrow:hover{color:var(--blue);border-color:var(--blue)}
+.nav-arrow.disabled{color:var(--text-dim);opacity:.45;cursor:default}
+/* 正文卡片 */
+.content{
+  background:var(--card-bg);border:1px solid var(--border);border-radius:18px;
+  padding:26px 28px 30px;
+  animation:enterUp .55s var(--ease-out-quint) .42s both;
+}
+/* markdown 内容样式 */
+.md{font-size:.95em;line-height:1.85;word-break:break-word;-webkit-text-size-adjust:100%}
+/* ── h2 大标题：金色渐变标题条 ── */
+.md h2{
+  margin:44px 0 20px;padding:13px 20px;font-size:1.16em;font-weight:800;
+  color:var(--gold);letter-spacing:.04em;
+  background:linear-gradient(100deg,rgba(251,191,36,.16),rgba(251,191,36,.05) 55%,rgba(251,191,36,0));
+  border:1px solid rgba(251,191,36,.22);border-left:5px solid var(--gold);
+  border-radius:14px;box-shadow:0 3px 22px rgba(251,191,36,.07);
+  display:flex;align-items:center;gap:10px;position:relative;
+}
+.md h2::after{
+  content:'';position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:64px;height:2px;border-radius:2px;opacity:.7;
+  background:linear-gradient(90deg,transparent,rgba(251,191,36,.55));
+}
+.md h2 .sec-emoji{font-size:1.05em;filter:drop-shadow(0 0 6px rgba(251,191,36,.5))}
+/* ── h3 小标题：青色胶囊标签 ── */
+.md h3{
+  margin:32px 0 12px;padding:6px 16px;font-size:1.04em;font-weight:800;
+  color:#67e8f9;letter-spacing:.03em;display:inline-block;
+  background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(34,211,238,.04));
+  border:1px solid rgba(34,211,238,.28);border-radius:9px;
+  box-shadow:inset 0 0 14px rgba(34,211,238,.05);
+}
+/* ── h4 小标题：紫色圆点 ── */
+.md h4{margin:22px 0 8px;font-size:.97em;font-weight:800;color:#c4b5fd;
+  display:flex;align-items:center;gap:8px;letter-spacing:.02em}
+.md h4::before{content:'';width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 0 8px rgba(167,139,250,.7)}
+.md p{margin:12px 0;color:var(--text-mid)}
+.md strong{color:var(--text);font-weight:700}
+.md em{color:var(--pink);font-style:normal}
+.md a{color:var(--blue);text-decoration:none;border-bottom:1px dashed rgba(96,165,250,.4)}
+.md a:hover{border-bottom-style:solid}
+.md ul,.md ol{margin:10px 0;padding-left:24px}
+.md li{margin:6px 0;color:var(--text-mid);line-height:1.8}
+.md ul>li{list-style:'›  '}
+.md ul>li::marker{color:var(--cyan)}
+.md ul ul>li{list-style:'·  ';font-size:.95em}
+.md ul ul>li::marker{color:var(--text-dim)}
+.md ol>li::marker{color:var(--gold);font-weight:700}
+.md li>strong{color:var(--text)}
+.md blockquote{
+  margin:16px 0;padding:13px 18px;border-left:3px solid var(--gold);
+  background:rgba(251,191,36,.05);border-radius:0 12px 12px 0;
+  font-size:.93em;color:var(--text-mid);
+}
+.md blockquote strong{color:var(--gold)}
+.md hr{border:none;height:1px;margin:28px 0;
+  background:linear-gradient(90deg,transparent,var(--border-hi),transparent)}
+.md code{
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.86em;
+  padding:2px 7px;border-radius:6px;background:rgba(96,165,250,.08);color:var(--blue);
+}
+.md pre{
+  background:var(--card-solid);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0;
+}
+.md pre code{background:none;padding:0;color:var(--text)}
+.table-wrap{overflow-x:auto;margin:18px 0;border-radius:14px;-webkit-overflow-scrolling:touch;
+  box-shadow:0 3px 20px rgba(0,0,0,.22)}
+.md table{
+  width:100%;border-collapse:separate;border-spacing:0;font-size:.86em;
+  border:1px solid var(--border-hi);border-radius:14px;overflow:hidden;
+}
+.md thead{position:relative}
+.md th{
+  background:linear-gradient(135deg,rgba(30,64,175,.55),rgba(8,74,103,.55));
+  color:#bae6fd;font-weight:800;padding:12px 15px;text-align:left;
+  white-space:nowrap;border-bottom:2px solid rgba(34,211,238,.28);
+  letter-spacing:.03em;font-size:.95em;
+}
+.md td{padding:10px 15px;border-top:1px solid var(--border);color:var(--text-mid);
+  vertical-align:top;line-height:1.72}
+.md tr:nth-child(even) td{background:rgba(148,163,184,.05)}
+.md tr:hover td{background:rgba(96,165,250,.07)}
+.md tbody tr:first-child td{border-top:none}
+.md td:first-child{color:#e2e8f0;font-weight:700}
+/* ── 信号卡片（核心信号章节） ── */
+.signal-card{
+  margin:20px 0;padding:18px 22px 8px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(96,165,250,.07),rgba(15,23,42,.3));
+  border:1px solid var(--border-hi);border-left:4px solid var(--blue);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.signal-card:hover{border-left-color:var(--cyan);border-color:rgba(96,165,250,.4);
+  box-shadow:0 4px 24px rgba(96,165,250,.08)}
+.signal-card .sc-title{
+  font-size:1.03em;font-weight:800;color:#e0f2fe;line-height:1.6;
+  padding-bottom:10px;margin-bottom:6px;border-bottom:1px dashed var(--border-hi);
+  display:block;
+}
+.signal-card .sc-title .num{
+  color:var(--gold);font-weight:900;margin-right:8px;font-size:1.05em;
+  text-shadow:0 0 10px rgba(251,191,36,.4);
+}
+.signal-card ul{margin:6px 0 10px !important;padding-left:0 !important;list-style:none !important}
+.signal-card li{
+  position:relative;padding:5px 0 5px 20px;margin:3px 0 !important;
+  color:var(--text-mid);line-height:1.78;
+}
+.signal-card li::before{
+  content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  box-shadow:0 0 6px rgba(34,211,238,.5);
+}
+.signal-card li .lbl{
+  color:var(--cyan);font-weight:800;font-size:.93em;margin-right:2px;
+  text-shadow:0 0 8px rgba(34,211,238,.25);
+}
+/* Footer */
+.footer{
+  text-align:center;margin-top:26px;padding-top:18px;
+  border-top:1px solid var(--border);font-size:.7em;color:var(--text-dim);
+  line-height:2;animation:enterUp .5s var(--ease-out-quint) .6s both;
+}
+.footer .hl{color:var(--gold)}
+.footer .lotus{color:var(--pink)}
+.footer .warn{color:var(--text-dim)}
+/* 移动端 */
+@media (max-width:600px){
+  .page{padding:18px 12px 44px}
+  .content{padding:18px 16px 22px;border-radius:14px}
+  .md{font-size:.9em}
+  .md h2{font-size:1em;margin:32px 0 14px;padding:11px 14px}
+  .md h2::after{display:none}
+  .md h3{font-size:.98em;padding:5px 12px}
+  .md table{font-size:.78em}
+  .md th,.md td{padding:8px 10px}
+  .signal-card{padding:14px 16px 6px}
+  .signal-card .sc-title{font-size:.98em}
+  .toc a{padding:4px 10px;font-size:.74em}
+  .toolbar{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .scan,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="scan"></div>
+<div class="progress" id="progressBar"></div>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-badge"><span class="blink"></span><span>404K SEMI · WEEKLY</span></div>
+    <h1><span class="g">404K 持仓情报周报</span></h1>
+    <div class="sub">生成时间：2026-11-29 19:20｜本周文档总数：120 份（PDF 42 / 数据图 78）｜筛选重点：29 份</div>
+    <div class="hero-line"></div>
+    <div class="meta-line">
+      <span class="chip hl">📅 2026-11-29 · 周日</span>
+    </div>
+  </header>
+
+  <nav class="toc"><a href="#sec-一、本周核心信号">🔍一、本周核心信号</a><a href="#sec-二、价格数据时间序列">📊二、价格数据时间序列</a><a href="#sec-三、持仓个股一周动态">💼三、持仓个股一周动态</a><a href="#sec-四、投行评级变化台账（本">🏦四、投行评级变化台账（本周全部）</a><a href="#sec-五、产业链关键信号">🔗五、产业链关键信号</a><a href="#sec-六、风险提示">⚠️六、风险提示</a><a href="#sec-七、下周关注清单">🎯七、下周关注清单</a><a href="#sec-八、附录：本周重点文档清">📎八、附录：本周重点文档清单</a></nav>
+
+  <div class="toolbar">
+    <a class="back-link" href="../index.html">← 返回列表</a>
+    <div class="nav-arrows"><a class="nav-arrow" href="report_2026-11-22.html">← 2026-11-22</a><span class="nav-arrow disabled">无更新 →</span></div>
+  </div>
+
+  <article class="content">
+    <blockquote>
+<p>生成时间：2026-11-29 19:20｜本周文档总数：120 份（PDF 42 / 数据图 78）｜筛选重点：29 份
+持仓数据来源：PORTFOLIO.md（最后更新：2026-11-27 19:42，版本戳 V2026-11-27-1942）</p>
+<p><strong>⚠️ 本周口径说明（必读）</strong>：ima 共享库 <code>404k-0728</code> 当前<strong>仅保留 11-27 / 11-28 / 11-29 三个日期文件夹（合计 120 份）</strong>，库内 content_count = 120，根目录 <code>is_end=True</code> —— <strong>11-23 至 11-26 的文件夹已被知识库侧清理</strong>（库描述原话：「IMA内容在不断调整变动，看不到的内容就是停更的」）。因此本期内容主体改为「<strong>三源构建法</strong>」：① ima 现存 120 份文档的标题与分类口径；② 本地 404K 半导体日报 <strong>7 期（11-23 ~ 11-29，合计约 37 万字符）</strong>；③ 每日盘后全景 5 期（11-23 ~ 11-27）+ 富途 OpenAPI 三市场日 K。原文接口 <code>get_media_info</code> 仍返回 <strong>220030（连续第 28 期）</strong>，PDF 正文不可读，所有数字均标注来源与时点，请按「标题级 + 日报级」口径引用。</p>
+</blockquote>
+<hr />
+<h2 id="sec-一、本周核心信号"><span class="sec-emoji">🔍</span>一、本周核心信号</h2>
+<p><strong>1｜11-27 单日完成「定价函数切换」：创业板 +11.61%、科创50 +15.07%、成交放大 51%，五只跟踪标的全部涨停</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：11-27 A股在<strong>没有任何单一政策级消息</strong>的情况下全面反攻——上证 <strong>3,606.49（+3.73%）</strong>、深成 <strong>10,814.02（+7.24%）</strong>、创业板 <strong>2,443.96（+11.61%，开 2,202.82、低 2,199.23，几乎收在全天最高）</strong>、科创50 <strong>1,346.25（+15.07%）</strong>；两市成交由 11-26 的 <strong>1.32 万亿放大至约 2.00 万亿（+51%，沪 9,298 亿 + 深 10,700 亿）</strong>。跟踪标的：<strong>中际旭创 516.15（+19.98%，成交 333.97 亿，开 434.95 即最低）</strong>、<strong>天孚通信 160.52（+19.80%，成交 137.26 亿）</strong>、<strong>长川科技 200.62（+20.00%，开 169.51 即最低）</strong>、<strong>生益科技 68.04（+10.01%）</strong>、<strong>中国巨石 28.42（+9.98%）</strong>；新易盛 226.84（+20.00%）、澜起 144.50（+15.69%）、沪电 89.20（+10.00%）。港股与美股半日市接力：华虹 <strong>+20.69%</strong>、中芯 <strong>+16.39%</strong>、恒科 <strong>3,637.88（+6.45%）</strong>；MU <strong>+7.60%</strong>、COHR <strong>+14.07%</strong>、SNDK <strong>+15.96%</strong>、SMH +4.17%。</li>
+<li><strong>产业链含义</strong>：这不是「基本面改善」的一天，而是<strong>折现口径的切换</strong>。11-24 至 11-26 的三连跌，把 2028 年的三个远期风险（TF 的 2028Q1 DRAM 转跌、CoreWeave 2032 债收益率 16.9%、BIS 出口与海外建 DC 限制）一次性折现到「2028 年零增长」的隐含假设；11-27 出现的信息<strong>全部是 2027 年的分子</strong>（野村上调机架数、大摩确认旭创合同量价、三星称 PCIe 6 SSD 订单扩至 2-3 倍），市场于是把远期折现瞬间换回近期订单。<strong>2 万亿成交是关键</strong>——1.32→2.00 万亿说明不是纯空头回补，有增量资金，但也意味着涨幅里含大量「抢跑」，需在 3-5 个交易日内接受成交量检验。</li>
+<li><strong>对持仓含义</strong>：A股账户当日<strong>四只 ETF + 蓝色光标全线大涨</strong>，588710 单日 +7.9%（周 +8.37%）是最直接受益项；但<strong>真正的弹性在跟踪池</strong>——旭创 5 日 +31.27%、天孚 5 日 <strong>+57.10%</strong>（全组合最强）。美股四户当日净值从 11/26 的 $45.9K 附近跳升至 11/27 的 <strong>$50.1K</strong>。</li>
+</ul>
+<p><strong>2｜野村双上修：2027 年 NVL72 机架 6.6 万→7.5 万台，AI 服务器收入 +32% 至 8,861 亿（+143%），但出货量只 +5%</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：野村把英伟达 <strong>2027 年 NVL72 机架出货从 6.6 万台上调至 7.5 万台（+13.6%）</strong>，同时把 <strong>2026 年从 6.2 万台下修至 6.0 万台</strong>（零部件短缺 + Rubin 延迟，部分交付跨年），2028 年暂估 7.7 万台；买家结构<strong>新兴云 + SpaceX 占比从 2025 年 30% 升至 2026 年 50-55%、2027 年 55-60%</strong>，其中 <strong>SpaceX 2027 年占 20-40%，基准假设新增 7GW ≈ 2.1 万台（约 28%）</strong>。同日把 <strong>2027 年全球 AI 服务器收入上调 32% 至 8,861 亿美元（同比 +143%）</strong>，但<strong>出货量预测仅上调 5%</strong>，差额来自单台均价 <strong>132 万→208 万美元（+58%）</strong>；<strong>通用服务器 2027 年出货预测下调 15%</strong>。CoWoS 产能 2027 年 <strong>200 万片（+80%）</strong>、2028 年 261 万片（+30%），产出主动留 10% 缓冲；2027 年关键短缺清单：<strong>存储芯片、CPU、PCB、IC 载板、功率半导体、特种被动元件</strong>。</li>
+<li><strong>产业链含义</strong>：这是第一次把「收入 +143%」拆成「量」与「价」——而<strong>这个拆法对光模块是反的</strong>。光模块按端口数（只数 × 速率）计价，不按整机价值量百分比计价，<strong>整机涨价 58% 不会自动带给光模块涨价</strong>；真正驱动光模块的是 AI 服务器<strong>出货量（+5%）与单柜端口密度</strong>。于是出现一个容易被误读的落差：「收入 +143%」听起来是巨大利好，<strong>实际对应的端口增量只有个位数到十几个百分点</strong>，再叠加通用服务器 <strong>-15%</strong>（传统 800G/400G 需求池），光模块的「量」远比「收入叙事」弱——能对冲的只有 1.6T 的单价跃升与配比提升。另一个二阶影响：买家从「五大云」转向「新兴云 + SpaceX」，<strong>订单在，但付钱的人变弱了</strong>（CoreWeave 2032 债 16.9%、隐含 5 年违约概率 &gt;70%）。</li>
+<li><strong>对持仓含义</strong>：<strong>中际旭创（跟踪池）</strong>是这条预测的最直接映射（机架数 +13.6% → 1.6T 端口同比例）；<strong>生益科技（跟踪池）</strong>走的是「单柜 CCL 价值量」路线（VR200 每柜 1.5-2 万美元、VR300 3-4 万美元），<strong>反而比光模块更直接受益于整机价值量上移</strong>；<strong>长川科技（跟踪池）</strong>同时吃 AI 测试需求与通用服务器 -15% 的拖累，结构中性。持仓内的 <strong>SKHY/MU/TSM/ALAB</strong> 则分别对应 HBM、CoWoS 与 scale-up 互联，属「量」的直接受益方。</li>
+</ul>
+<p><strong>3｜大摩调研中际旭创：2027 年合同「量与价已确认」，客户加订 1.6T、削减部分 800G，积压订单没有取消</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：摩根士丹利产业链调研（11-24 披露）显示，<strong>中际旭创多数 2027 年合同数量与价格已确认</strong>，客户<strong>在加订 1.6T 的同时削减部分 800G</strong>，<strong>积压订单没有任何取消</strong>，供应链当前要处理的是「产品切换与年度降价同时发生」。三条侧证同一周落地：① <strong>是德科技</strong> FQ4 核心订单 <strong>+49%</strong>、营收 +36%、订单出货比 1.17，<strong>2-3 亿美元积压受元件约束</strong>，大摩 TP 425→<strong>400 美元</strong>；② <strong>AAOI 签 22 亿美元多年长协</strong>（2027 年 15 亿美元 800G + 2028-29 年 7 亿美元激光器），800G/1.6T 已安装产能 2026 年底 <strong>&gt;50 万件/月</strong>、2027 年底 <strong>&gt;100 万件/月</strong>（当前约 33 万件）；③ <strong>Lumentum 部分磷化铟产品到 2028 年仍有 30% 需求无法满足</strong>，且 <strong>MLCC 交期 40 周正限制部分 1.6T 模块生产</strong>。估值侧：大摩维持旭创增持、<strong>目标价 HKD 1,385</strong>，2027 年收入预测 1,963 亿元（+82%）、净利 700.56 亿元（+104%），但 <strong>2027 EPS 59.89 元低于一致预期 65.51 元</strong>（2028 年低 24.1%）。另：<strong>恒生科技指数 30→50 只，旭创获纳入，12-04 收市后实施、12-07 生效</strong>。</li>
+<li><strong>产业链含义</strong>：这是本期<strong>唯一一条直击持仓个股的一手产业链证据</strong>，价值高于任何目标价。三个判断：①「量与价已确认」把「需求是否存在」的争论关掉了，把「能不能按时交」的争论打开了；②「加订 1.6T、削 800G」是产品结构切换的直接证据，1.6T 单价约为 800G 的 1.8-2 倍，同产能下收入弹性更大，但<strong>年度降价条款会同时压单价</strong>，净效应取决于 1.6T 占比提升速度能否跑赢年降；③<strong>瓶颈已从「订单」转移到「元件」</strong>——是德的 2-3 亿受限积压、Lumentum 的 InP 30% 缺口、MLCC 的 40 周交期，意味着 2027 年出货上限由最紧缺的那个被动件决定，而不是由模块厂产能决定。</li>
+<li><strong>对持仓含义</strong>：旭创属<strong>跟踪池</strong>（A股账户 10-14 已清仓，本报告仅作产业链参照）；若后续回补，<strong>年度降价是 2027 年一季报的真实考题</strong>。持仓内的 <strong>TSM（14 股）</strong> 是这条链的「收租方」——大摩与美银一致口径：<strong>台积电维持 2026 年 600-640 亿美元 capex（70-80% 投先进制程），明确「AI 需求仍超供应、未遭砍单、未调整出货」</strong>，这是全周最硬的底部信号。</li>
+</ul>
+<p><strong>4｜存储三条曲线彻底分岔：HBM 2027 ASP 翻倍、DRAM 合约 1Q27 仍涨、NAND 2Q27 转跌——而现货三条全在跌</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：机构口径同周密集校准——<strong>高盛</strong>：2027 年 HBM 缺口 <strong>7%</strong>、均价同比 <strong>+100% 以上</strong>、市场规模 <strong>2,000 亿美元</strong>（2028 年 2,370 亿），但 <strong>2028 年常规 DRAM -19%、NAND -21%</strong>，DRAM 缺口从 3.9% 下调至 <strong>1.2%</strong>；<strong>花旗</strong>把 2027 年 DRAM 合约均价同比从 <strong>+23% 上调至 +35%</strong>、NAND 从 <strong>+45% 下调至 +25%</strong>，DRAM 供需缺口从 8.7% 收窄至 <strong>3.8%</strong>；<strong>集邦</strong>：常规 DRAM 合约 <strong>4Q26 +10~15%、1Q27 +3~8%</strong>，2027 下半年趋稳、<strong>2028Q1 起下跌</strong>（悲观情景提前至 2027Q4），NAND <strong>1Q27 0~-5%、2Q27 转跌</strong>。现货侧完全相反（11-28 报价）：<strong>DDR5 RDIMM 32GB 模组 7 日 -4.4%、20 日 -13.9%</strong>；<strong>DDR4 16Gb eTT 7 日 -3.0%</strong>；<strong>512Gb TLC 晶圆 20 日 -15.7%、30 日 -23.4%、60 日 -28.4%</strong>（美银口径 11 月现货均价环比 <strong>-18%</strong>，同规格合约仍约 <strong>27 美元</strong>持平）。需求侧第一次出现<strong>订单级负信号</strong>：<strong>中国 CSP 自 4Q26 中期起削减 2027 年企业级 SSD 采购，削减量超过北美新增订单</strong>；<strong>微软把 2027 年 GPU 采购从 170 万块下调至 143 万块（-15.9%）</strong>。</li>
+<li><strong>产业链含义</strong>：这一周把「存储涨价」这个笼统叙事<strong>正式拆成三条定价机制</strong>：<strong>HBM（缺口 7%、ASP +100%，绑 GPU 出货与认证壁垒）&gt; 服务器 DRAM（合约托底、1Q27 仍 +3~8%，绑 70% 配给率）&gt; NAND（合约涨幅已从 15-20% 砍到 8-13%、2Q27 转跌，绑扩产节奏）</strong>。三个可复用的判据：① <strong>看合约定方向、看现货定拐点</strong>，现货领先合约约一个季度；② <strong>「产能售罄 ≠ 价格不跌」</strong>——三星 2027-2029 产能大部被 LTA 锁定、客户要求延至 2031 年，但 NAND 该跌还是跌；③ <strong>HBM 与常规 DRAM 正在脱钩</strong>，同一家厂两条产线往相反方向定价，「晶圆分配」成了利润的隐形开关（HBM3E 同等容量耗硅约为 DDR5 的 3 倍、HBM4E 超 4 倍）。</li>
+<li><strong>对持仓含义</strong>：<strong>SKHY（IB 大号 71 股 + 小号 17 股，合计 88 股、本周 +15.38%）与 MU（10 股、+8.82%）</strong> 是本组合对这条曲线最直接的敞口，<strong>买的是 HBM/服务器 DRAM 那条线，不是 NAND</strong>——这也是为什么法巴把 MU 从 1,700 砍到 775 美元（-54.4%、降至中性）时，股价只跌了一天就收复。<strong>DRAM（12.62%）、DISK（15.44%）、SNDK（7.72%）、STX（11.52%）、WDC（11.87%）</strong> 属纯跟踪池，其中 <strong>SNDK 是唯一「NAND 敞口 + AI eSSD 叙事」双属性标的</strong>，波动最大（周内高 +25.0% / 低 -15.4%）。</li>
+</ul>
+<p><strong>5｜算力租赁「双轨崩塌」：合约价 7.84 创新高，现货跌到合约价的 36%-56%，SpaceX 把小集群从 15.5 砍到 10-12 美元</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：<strong>合约侧</strong>稳步上行——<strong>B300 租赁 7.84 美元/GPU·时（7 日 +5.0%、30 日 +3.7%）</strong>、B200 <strong>7.02（30 日 +8.5%）</strong>、H100 <strong>3.07（30 日 +5.9%）</strong>、H200 <strong>3.70（30 日 +6.6%）</strong>、A100 <strong>1.64（30 日 +5.1%）</strong>、H100 超大规模云 <strong>7.06</strong>。<strong>现货侧（Nebius 可抢占实例，11-28 06:26）</strong>：B300 eu-west2 <strong>4.40（7 日 -64.8%）</strong>、uk-south1 <strong>2.80（-80.8%）</strong>、us-north1 <strong>2.90（-69.4%）</strong>；B200 me-west1 <strong>2.50（-63.2%）</strong>；H200 us-central1 <strong>1.69（单日 -50.3%）</strong>；H100 eu-north1 <strong>0.79（7 日 -21.0%）</strong>。第三条线：<strong>SpaceX 把 Blackwell 小集群现货从 15-15.5 美元砍到 10-12 美元</strong>，与面向 Anthropic/谷歌的大集群报价拉平；<strong>Anthropic 不再续约约 5 万张 H200 集群，SpaceX 正以约 5 美元/GPU·时向其他客户推销</strong>，2027 年初交付。Token 侧：<strong>0.6042 美元/百万 tokens（7 日 -14.3%、30 日 -34.5%）</strong>，其中开放模型 <strong>0.3246（30 日 -34.0%）</strong>、专有模型 <strong>2.1859（7 日 +7.0%）</strong>；11 月 OpenRouter 付费词元用量 <strong>+79%</strong> 而估算支出仅 <strong>+8%</strong>，加权价格 <strong>-39%</strong>。</li>
+<li><strong>产业链含义</strong>：三条线放一起能定出一个比「需求好不好」更精确的结论：<strong>紧缺发生在「互联规模」上，价格战发生在「单卡算力」上</strong>。① 现货已跌到合约价的 <strong>36%-56%</strong>——不是需求消失，是「谁在买」分层：能签多年合约的大客户在抢，边缘/实验性需求在退；② <strong>大规模高带宽集群租金上涨、不到 5,000 块 GPU 的小集群租金下降</strong>，说明稀缺的是「连得起来」的能力（交换、光互连、电力），不是「卡」本身；③ 最危险的是「<strong>旧机型找新租客</strong>」：H200 从稀缺变成 5 美元促销，意味着 <strong>GPU 的折旧曲线比财务模型更陡</strong>（Ares 已提示「GPU 融资未充分反映过时风险」）；④ <strong>Token 单价 -34.5% 而在涨的是租金</strong>，说明云厂在用「更便宜的推理单价」换「更大的调用量」，差价被租金吃掉，推理毛利压力沿链向「单位算力更贵」的环节传导。</li>
+<li><strong>对持仓含义</strong>：<strong>跟踪池的中际旭创/天孚通信定价基础是「集群互联规模」</strong>，本期三条线对这个基础是<strong>加分</strong>（小集群退、大集群涨 → 平均单集群配比上升）；但若现货持续崩塌，2027 年二线集群（占光模块需求约 20-30%）会推迟，这是<strong>旭创 2027 年出货预测的最大下行风险</strong>。持仓内的 <strong>NBIS（已于 11/24 清仓，46 股 @89.75）</strong> 正是这条曲线的本体——本周 NBIS 反弹 <strong>+10.02%（周内高 +35.3%）</strong>，卖出后确实错过了约 $0.77/股×46 ≈ $35 的反弹，但<strong>同时避开了「现货 -80%」这个基本面事实与 12 月的再融资窗口</strong>。</li>
+</ul>
+<p><strong>6｜信用端裂缝没有因为涨停而消失：CDS 全线创高、JPM 4 万亿表外承诺、RPO 2.5 万亿 vs FCF 2027H1 见底</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：<strong>CDS 全线创高</strong>——超大规模云 <strong>171.8bp</strong>、芯片厂 <strong>162.7bp</strong>（11 月中双双创新高）；<strong>甲骨文 316bp，已高于贝尔斯登 2008/1/1 的水平</strong>；<strong>CoreWeave 5Y 从 6 月约 400bp 升至约 1,300-1,332bp，2031 年到期债券收益率约 18%</strong>、2032 年债价格较面值低 26%、<strong>隐含 5 年违约概率 &gt;70%</strong>；<strong>Meta 45→120bp（为 398 亿园区债务提供残值担保）、英伟达 35→128bp（为 OpenAI 俄亥俄园区担保）、软银 5Y 516bp</strong>（LTV 超 30%、逼近 35% 降级门槛，当前 BB+）。量化传导：<strong>按 CDS 口径，租户为甲骨文时可建容量砍 41%、为 CoreWeave 时砍 63%</strong>；<strong>摩根大通</strong>统计 6 家 AI 支出居前公司合计约 <strong>4 万亿美元表外承诺</strong>（谷歌 1.1 万亿、Meta 8,100 亿、微软 5,750 亿），接近账上约 7,500 亿长期债务与租赁负债的 <strong>5 倍</strong>；<strong>五大云 FCF 由 CY25 的 +1,923 亿转为 CY26E -370 亿、CY27E -2,474 亿</strong>，<strong>CY27-28 合计缺口基准 5,950 亿美元</strong>（乐观 4,560 / 悲观 9,560），<strong>2027-2031 需股权投入 2.9 万亿美元</strong>。对冲项：<strong>汇丰统计四大云 RPO 从 8,150 亿（2025Q2）增至 2.5 万亿美元（2026Q3，约 3.1 倍）</strong>；<strong>市场年内把五大云 2027 年 capex 预测上调 91%，但对 AI 相关收入预测仅上调 24%</strong>。</li>
+<li><strong>产业链含义</strong>：这是「AI 什么时候停」的<strong>可观测物理上限</strong>。① <strong>即使没有一家客户取消合同，建设也可能放缓</strong>——贷款额度按估值比例给，租户 CDS 走阔直接压低估值；② <strong>「强主体为弱主体兜底」会自我削弱</strong>：英伟达每为一家借不到钱的新云担保一次，自身 CDS 就上移一档（35→128bp），<strong>兜底能力是消耗品</strong>；③ <strong>信用市场与股票市场在定价两件不同的事</strong>——股票在买 2027 年的订单（野村 +143%），债券在卖 2028 年的偿付能力（CoreWeave 16.9%），<strong>两者可以同时正确</strong>；④「capex 上调 91% vs 收入上调 24%」是这轮最简洁的失衡指标。</li>
+<li><strong>对持仓含义</strong>：这是所有持仓的<strong>折现率变量</strong>。<strong>2027 年的确定性 &gt; 2028 年的确定性</strong>，这也解释了为什么本期所有上修都集中在 2027、所有下修都集中在 2028。持有 <strong>SKHY/MU/ALAB/TSM</strong> 的组合（IB 大号，本周 +11.37%）本质是「2027 兑现」的期权；而 11-27 组合里 <strong>IB 大号缓冲 35.2%、杠杆 1.63x、0 户预警</strong>的状态，是这一周真正的收获——<strong>在波动最大的一周里，风险指标反而最健康</strong>。</li>
+</ul>
+<p><strong>7｜生益三季报把 CCL 从「周期材料」改写成「AI 材料平台」：毛利率环比 +9pct 至 41.6%、净利 +238%、增量毛利率 71%</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：<strong>生益科技 2026Q3</strong>：营收 <strong>141.82 亿元（同比 +79%、环比 +30%，高于高盛预期 7%）</strong>、<strong>毛利率 41.6%（环比 +9.0pct、同比 +13.5pct，比高盛预期 32.6% 高 6.6pct、比一致预期 32.8% 高 8.8pct）</strong>、营业利润 <strong>43.98 亿元（同比 +211%）</strong>、净利润 <strong>34.40 亿元（同比 +238%、环比 +62%）</strong>、EPS 1.42 元。关键拆解：毛利比高盛预期多出的 <strong>12.62 亿元里约四分之三来自毛利率、仅四分之一来自收入</strong>；<strong>新增收入 32.98 亿对应新增毛利 23.51 亿，即增量收入毛利率约 71%</strong>——增量几乎全部来自 M9 及以上高端覆铜板。<strong>高盛维持买入、TP 255 元（对应 2027 年 50.4 倍 PE，全 A 覆铜板最高）</strong>；野村同日把<strong>生益、深南、中际旭创</strong>同时列入「AI 硬件链」买入清单。上游同步收口：<strong>建滔积层板、中国巨石、南亚塑胶已锁定丰田 2026-2028 年超 75% 织机配额</strong>（替代织机生产 &gt;7628 规格良率不足），<strong>台光电 2027/2028 产能已售罄、M7 以上占销售额 65-70%→70-80%</strong>，<strong>玻纤布交期由 2 周延长至 4 周</strong>，<strong>7628 电子布 14.6-14.65 元/米（年内 +248%）</strong>。</li>
+<li><strong>产业链含义</strong>：这份财报回答了一个困扰整个 10-11 月的问题——<strong>「覆铜板涨价能不能留成利润」</strong>，答案是能，而且留得非常彻底：<strong>增量毛利率 71%</strong> 说明这不是「涨价传导」，是「产品结构换挡（M8→M9）」。三个二阶影响：① <strong>CCL 的定价权已确认高于 PCB</strong>（生益毛利率环比 +9.0pct 的跳升 vs 沪电 +2.7pct 的爬坡）；② <strong>M9 渗透率是 2027 年 CCL 行业的核心变量</strong>；③ <strong>风险已从「能不能传导」切换到「产能投放后能不能守住 41%」</strong>——这是 2027 年一季报的真实考题。同时注意：<strong>下游整机厂毛利率正在被压</strong>（戴尔 FQ4 基础设施 OPM 指引降至 14.8%、慧与计算与 AI 业务 OPM 从 18.4% 降至约 14%、惠普个人系统 OPM 仅 3.0%），若整机厂开始「以价换量」，年降压力会沿链向上回传。</li>
+<li><strong>对持仓含义</strong>：生益、巨石均属<strong>跟踪池</strong>（A股账户 10-14 已清仓，<strong>月内仍分别 -21.79% 与 +2.67%</strong>）。这条逻辑对<strong>持仓的真实映射是「材料端定价权 &gt; 整机端」</strong>：这也是本周 A股账户里 <strong>588710（科创半导体设备 ETF，+8.37%）</strong> 与 <strong>蓝色光标（+12.67%）</strong> 贡献最大的原因——前者吃「国产设备 capex」，后者吃「AI 营销叙事」，都与 CCL 无关，<strong>说明 A股账户本轮的上涨是 beta 修复，不是结构选择</strong>。</li>
+</ul>
+<p><strong>8｜ASIC 经济性确立：Trainium3 的 TCO 只有 GB300 的 30%，谷歌要绕开博通直采 HBM（省 15-20% 中间加价）</strong></p>
+<ul>
+<li><strong>数据支撑</strong>：SemiAnalysis 用 AgentX 回放真实编程智能体会话，<strong>p90 交互速度 135 tok/s/user、3 年租赁价测算下，Trainium3 + vLLM 利润率 73.5%，GB300 + SGLang 为 53%</strong>；硬件口径 <strong>Trainium3 单芯片 HBM 144GB（GB300 一半）、带宽 4.9 TB/s（GB300 8.0 的 61%）、FP4 2,517 TFLOPS（Blackwell Ultra 的 17%）</strong>，但 <strong>TCO 约为 GB300 的 30%</strong>；<strong>Trainium3n 采用 320 通道 Astera Scorpio X 单交换平面，all-to-all 带宽达第一代 2.8 倍</strong>。采购侧：<strong>谷歌正探索为 TPU 直接向存储厂采购 HBM</strong>，Counterpoint 估算现行博通模式含 <strong>15-20% 中间加价</strong>；伯恩斯坦以 600 万颗 TPU v8t 测算，<strong>联发科模式单颗成本 8,434 美元、博通模式 16,996 美元</strong>（差一倍）；谷歌称已有 <strong>约 100 家 TPU 客户</strong>；<strong>SK 海力士已提议从谷歌下一代 TPU 开发初期共同设计定制 HBM</strong>，三星则继续绑定博通。</li>
+<li><strong>产业链含义</strong>：这把「ASIC 会不会起来」的争论变成了「ASIC 已在性价比上领先」的事实，但对持仓的关键不是 ASIC 本身，而是<strong>ASIC 集群的网络拓扑更「吃光」</strong>：① Trainium 把 128 个 NeuronCore 全部当独立 rank，解码阶段每层流量都过交换机，<strong>all-to-all 是 MoE 刚性需求 → 每芯片端口数高于以 GPU 为 rank 的传统架构</strong>；②「单芯片 HBM 只有一半、带宽 61%、TCO 30%」正是「Short King」逻辑——在目标延迟下，多加 HBM 必须换来足够吞吐才划算；<strong>同一逻辑推到网络，就是集群越大、光占比越高</strong>；③ ASIC 的成本优势会加速云厂自研比例，长期压缩 GPU 单价弹性，但<strong>抬高「连接」的价值占比</strong>。需要标注的分歧：<strong>野村与摩根大通同周均称 CPO 采用可能进一步推迟</strong>（小摩：HVDC/3D 封装 2028 年放量、CPO 放缓），而<strong>纳真（150mW CW 样品已在 ELSFP 中做 NPO 测试）、昂纳（2027 开始部署 CPO、2028 明显增长）、升特（FY2028H2 首笔 NPO 收入）</strong> 三条产线级时间戳指向 <strong>NPO 2027 落地、CPO 2028 放量</strong>。</li>
+<li><strong>对持仓含义</strong>：<strong>ALAB（IB 大号 29 股，本周 +14.69%）</strong> 是这条线最纯的持仓——Trainium3n 用的就是 Astera 的 Scorpio X 交换芯片，<strong>ASIC 集群规模每上一个台阶，scale-up 互联的单机价值量同步上行</strong>。<strong>TSM（14 股，+10.87%）</strong> 受益于 CoWoS 2027 年 200 万片（+80%）。<strong>MRVL（IB 小号 24 股，+14.93%）</strong> 则是「定制 ASIC + 光 DSP」的双属性标的，但本周股价弹性主要来自超跌修复（月内跌幅仍深）。</li>
+</ul>
+<hr />
+<h2 id="sec-二、价格数据时间序列"><span class="sec-emoji">📊</span>二、价格数据时间序列</h2>
+<blockquote>
+<p>三套口径必须分开读：<strong>GPU 租金</strong>（合约 vs 可抢占现货，本周价差扩大到 1.8-2.8 倍）、<strong>存储</strong>（现货 / 合约 / 长协三条曲线）、<strong>材料</strong>（电子布 / 覆铜板 / 交期）。跨口径相减相除都会得出错误结论。</p>
+</blockquote>
+<h3>2.1 GPU 租赁与 Token 支出（404K 租赁指数口径，11-20 → 11-27）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>上周（11-20）</th>
+<th>本周（11-27）</th>
+<th>周变化</th>
+<th>趋势判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B300 合约租赁（$/GPU·时）</strong></td>
+<td>7.59</td>
+<td><strong>7.84</strong></td>
+<td><strong>+3.3%</strong></td>
+<td>30 日 +3.7%、7 日 +5.0%；<strong>连续第 5 周上行，创阶段新高</strong></td>
+</tr>
+<tr>
+<td>B200 合约租赁</td>
+<td>7.10（反推）</td>
+<td><strong>7.02</strong></td>
+<td>-1.1%</td>
+<td>30 日 <strong>+8.5%</strong>，弹性次之</td>
+</tr>
+<tr>
+<td>H200 合约租赁</td>
+<td>3.74（反推）</td>
+<td><strong>3.70</strong></td>
+<td>-1.1%</td>
+<td>30 日 +6.6%，旧卡需求见顶</td>
+</tr>
+<tr>
+<td>H100 合约租赁</td>
+<td>3.08（反推）</td>
+<td><strong>3.07</strong></td>
+<td>-0.3%</td>
+<td>30 日 +5.9%，横盘</td>
+</tr>
+<tr>
+<td>A100 合约租赁</td>
+<td>1.64</td>
+<td><strong>1.64</strong></td>
+<td><strong>0.0%</strong></td>
+<td>30 日 +5.1%，最老卡止涨</td>
+</tr>
+<tr>
+<td>H100 超大规模云</td>
+<td>7.08（反推）</td>
+<td><strong>7.06</strong></td>
+<td>-0.3%</td>
+<td>30 日 -1.1%，唯一 30 日为负的型号</td>
+</tr>
+<tr>
+<td><strong>LLM Token 支出（$/百万 tokens）</strong></td>
+<td>0.7051</td>
+<td><strong>0.6042</strong></td>
+<td><strong>-14.3%</strong></td>
+<td>30 日 <strong>-34.5%</strong>；<strong>连续第 3 周大幅下行</strong></td>
+</tr>
+<tr>
+<td>　其中：开放模型</td>
+<td>0.4051</td>
+<td><strong>0.3246</strong></td>
+<td><strong>-19.9%</strong></td>
+<td>30 日 -34.0%，崩得更快</td>
+</tr>
+<tr>
+<td>　其中：专有模型</td>
+<td>2.0425</td>
+<td><strong>2.1859</strong></td>
+<td><strong>+7.0%</strong></td>
+<td>30 日 -5.2%，<strong>唯一逆势上涨</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现货（Nebius 可抢占实例）——与合约彻底背离</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>GPU / 区域</th>
+<th>上周（11-21）</th>
+<th>本周（11-28）</th>
+<th>7 日变化</th>
+<th>现价 / 合约价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B300 eu-west2</td>
+<td>12.50</td>
+<td><strong>4.40</strong></td>
+<td><strong>-64.8%</strong></td>
+<td>56%</td>
+</tr>
+<tr>
+<td>B300 uk-south1</td>
+<td>14.60</td>
+<td><strong>2.80</strong></td>
+<td><strong>-80.8%</strong></td>
+<td>36%</td>
+</tr>
+<tr>
+<td>B300 us-north1</td>
+<td>9.49</td>
+<td><strong>2.90</strong></td>
+<td>-69.4%</td>
+<td>37%</td>
+</tr>
+<tr>
+<td>B200 me-west1</td>
+<td>6.80</td>
+<td><strong>2.50</strong></td>
+<td>-63.2%</td>
+<td>36%</td>
+</tr>
+<tr>
+<td>H200 us-central1</td>
+<td>—</td>
+<td><strong>1.69</strong></td>
+<td>-22.5%（单日 <strong>-50.3%</strong>）</td>
+<td>46%</td>
+</tr>
+<tr>
+<td>H100 eu-north1</td>
+<td>—</td>
+<td><strong>0.79</strong></td>
+<td>-21.0%</td>
+<td>26%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>读法（本期第 5 次双轨撕裂）</strong>：<strong>合约看「谁在签」、现货看「谁在退」</strong>。合约连续 5 周上行且创新高（7.84），说明大客户在锁 2027 产能；现货跌到合约的 36%-56%，说明「溢价租算力做实验」这门生意结束了。<strong>关键新增证据：SpaceX 把小集群 Blackwell 从 15-15.5 砍到 10-12 美元、Anthropic 不续约 5 万张 H200、旧卡以 5 美元促销</strong>——<strong>GPU 折旧曲线陡于财务模型</strong>，这是 neocloud 融资故事的核心漏洞。</p>
+<p><strong>Token -34.5%（30 日）与 B300 合约 +3.7%（30 日）方向相反</strong>：云厂在用「更便宜的单价」换「更大的调用量」（11 月用量 +79%、支出仅 +8%、加权价格 -39%），中间的差价被租金吃掉——<strong>推理毛利压力沿链传导，压制「量增即利润增」的简单外推</strong>。</p>
+</blockquote>
+<h3>2.2 存储价格（现货 / 合约 / 预测三曲线）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>上周（11-18 / 11-20）</th>
+<th>本周（11-28）</th>
+<th>周变化</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DDR5 RDIMM 32GB 模组（服务器）</strong></td>
+<td>约 1,950 美元（130 日 +46.1%）</td>
+<td>绝对值未披露</td>
+<td><strong>7 日 -4.4% / 20 日 -13.9% / 30 日 -13.9%</strong></td>
+<td>TrendForce 11-28</td>
+</tr>
+<tr>
+<td>DDR5 16Gb eTT</td>
+<td>30.85</td>
+<td>绝对值未披露</td>
+<td>7 日 -0.1% / 20 日 +2.4% / 60 日 <strong>+19.6%</strong></td>
+<td>TrendForce 11-28</td>
+</tr>
+<tr>
+<td>DDR4 16Gb eTT</td>
+<td>78.95（现货）</td>
+<td>绝对值未披露</td>
+<td><strong>7 日 -3.0% / 20 日 -8.3% / 30 日 -11.3%</strong></td>
+<td>TrendForce 11-28</td>
+</tr>
+<tr>
+<td><strong>512Gb TLC 晶圆</strong></td>
+<td>14.267 美元（11-09）</td>
+<td>11 月均价环比 <strong>-18%</strong></td>
+<td>7 日 -0.2% / 20 日 -15.7% / 30 日 <strong>-23.4%</strong> / 60 日 <strong>-28.4%</strong></td>
+<td>TrendForce / 美银</td>
+</tr>
+<tr>
+<td>NAND MLC 64Gb</td>
+<td>—</td>
+<td>绝对值未披露</td>
+<td>7 日 +0.9% / 30 日 +4.3% / 60 日 <strong>+9.4%</strong></td>
+<td>唯一在涨的 NAND 品类</td>
+</tr>
+<tr>
+<td>MicroSD 64GB</td>
+<td>—</td>
+<td>绝对值未披露</td>
+<td>7 日 -2.9% / 30 日 <strong>-17.9%</strong> / 60 日 -21.3%</td>
+<td>消费侧最弱</td>
+</tr>
+<tr>
+<td>SSD 零售（990 Pro 1TB）</td>
+<td>—</td>
+<td>绝对值未披露</td>
+<td>7 日 -2.1% / 30 日 +1.8% / 60 日 +6.0%</td>
+<td>零售滞后</td>
+</tr>
+<tr>
+<td><strong>4Q26 DRAM 合约</strong></td>
+<td>+10%~+15%</td>
+<td><strong>+10%~+15%（维持）</strong></td>
+<td>持平</td>
+<td>集邦 11-27</td>
+</tr>
+<tr>
+<td><strong>4Q26 NAND 合约</strong></td>
+<td>+8%~+13%（已下修）</td>
+<td><strong>+8%~+13%（维持）</strong></td>
+<td>持平</td>
+<td>集邦 11-19</td>
+</tr>
+<tr>
+<td><strong>1Q27 DRAM 合约</strong></td>
+<td>+5%~+10%</td>
+<td><strong>+3%~+8%（小幅下修）</strong></td>
+<td>下修</td>
+<td>集邦 11-27</td>
+</tr>
+<tr>
+<td><strong>1Q27 NAND 合约</strong></td>
+<td>0~-5%</td>
+<td><strong>0~-5%（维持）</strong></td>
+<td>—</td>
+<td>集邦</td>
+</tr>
+<tr>
+<td>HBM4（2027 年）</td>
+<td>3-5.5 美元/Gb</td>
+<td><strong>均价同比 +100% 以上</strong>（高盛）</td>
+<td>维持</td>
+<td>高盛 11-24</td>
+</tr>
+<tr>
+<td>DRAM 供需缺口</td>
+<td>2026 4.1% / 2027 5.1%</td>
+<td><strong>2027 </strong>7%<strong>（HBM）/ 常规 3.8%</strong></td>
+<td>口径分化</td>
+<td>高盛 / 花旗</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三家机构对 2027 年的分歧（同一周）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>机构</th>
+<th>2027 DRAM 合约均价</th>
+<th>2027 NAND 合约均价</th>
+<th>2028 判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>花旗</td>
+<td><strong>+35%</strong>（由 +23% 上调）</td>
+<td><strong>+25%</strong>（由 +45% 下调）</td>
+<td>NAND 上半年连跌两季、Q4 恢复上涨</td>
+</tr>
+<tr>
+<td>高盛</td>
+<td>ASP +32%（SKHY 口径）</td>
+<td>+20%</td>
+<td><strong>DRAM -19%、NAND -21%</strong>；DRAM 缺口降至 1.2%</td>
+</tr>
+<tr>
+<td>美银</td>
+<td>收入 +60%、<strong>ASP +31%</strong></td>
+<td>—</td>
+<td>2028 ASP -8%、2029 -5%、2030 +3%</td>
+</tr>
+<tr>
+<td>集邦（TF）</td>
+<td>1Q27 +3~8%，下半年趋稳</td>
+<td>1Q27 0~-5%、<strong>2Q27 转跌</strong></td>
+<td><strong>2028Q1 常规 DRAM 转跌</strong>（悲观 2027Q4）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 材料 / 交期 / 单柜价值量</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>上周</th>
+<th>本周</th>
+<th>变化</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电子布 7628（厚布）</td>
+<td>14.6-14.65 元/米</td>
+<td><strong>14.6-14.65 元/米</strong></td>
+<td>持平</td>
+<td>年内 <strong>+248%</strong>；个别提货 &gt;15 元</td>
+</tr>
+<tr>
+<td>玻纤布交期</td>
+<td>约 2 周</td>
+<td><strong>4 周</strong></td>
+<td><strong>翻倍</strong></td>
+<td>扩产需 18-24 个月，短期无解</td>
+</tr>
+<tr>
+<td>丰田织机配额</td>
+<td>2026-2028 锁定 &gt;75%</td>
+<td><strong>维持</strong></td>
+<td>—</td>
+<td>建滔/巨石/南亚三家锁定，替代织机良率不足</td>
+</tr>
+<tr>
+<td>台光电 M7+ 占比</td>
+<td>65-70%（Q3）</td>
+<td><strong>70-80%（Q4）</strong></td>
+<td>+5-10pct</td>
+<td>2027/2028 产能售罄</td>
+</tr>
+<tr>
+<td>VR200 单柜 CCL 价值</td>
+<td>—</td>
+<td><strong>1.5-2 万美元</strong></td>
+<td>新增量化</td>
+<td>VR300 <strong>3-4 万美元</strong>（翻倍）</td>
+</tr>
+<tr>
+<td>普通 FR-4 覆铜板</td>
+<td>350-390 元/张</td>
+<td>350-390 元/张</td>
+<td>持平</td>
+<td>年内 <strong>+130%</strong></td>
+</tr>
+<tr>
+<td><strong>MLCC 交期</strong></td>
+<td>40 周</td>
+<td><strong>40 周</strong></td>
+<td>持平</td>
+<td>平衡 12 周；卡住 Lumentum 部分 1.6T 生产，1Q27 才明显改善</td>
+</tr>
+<tr>
+<td><strong>ABF 载板交期</strong></td>
+<td>48-56 周</td>
+<td><strong>48-56 周</strong></td>
+<td>持平</td>
+<td>FCBGA 部分<strong>设备</strong>交期 6→30 个月</td>
+</tr>
+<tr>
+<td>HDD 交期</td>
+<td>50 周</td>
+<td><strong>50 周</strong></td>
+<td>持平</td>
+<td>平衡 16 周，冷数据层未缓解</td>
+</tr>
+<tr>
+<td>DRAM 交期</td>
+<td>18 周</td>
+<td><strong>18 周</strong></td>
+<td>持平</td>
+<td>平衡 8 周</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.4 组合表现（11-20 → 11-27，按 11/27 收盘股数静态测算）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>账户</th>
+<th>期初市值</th>
+<th>期末市值</th>
+<th>变动</th>
+<th>幅度</th>
+<th>主要贡献 / 拖累</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A股平安</strong>（5 只）</td>
+<td>¥127,558</td>
+<td><strong>¥134,816</strong></td>
+<td><strong>+¥7,259</strong></td>
+<td><strong>+5.69%</strong></td>
+<td>588710 +2,071 / 蓝色光标 +2,055 / 三只 QDII +3,133（<strong>五只全正</strong>）</td>
+</tr>
+<tr>
+<td><strong>港股通</strong>（5 只）</td>
+<td>HK$215,395</td>
+<td><strong>HK$232,634</strong></td>
+<td><strong>+HK$17,240 ≈ +¥14,657</strong></td>
+<td><strong>+8.00%</strong></td>
+<td>金斯瑞 +7,840 / 灵宝 +5,350 / 百济 +2,580（<strong>五只全正</strong>）</td>
+</tr>
+<tr>
+<td><strong>IB 大号</strong>（8 只）</td>
+<td>$29,680</td>
+<td><strong>$33,053</strong></td>
+<td><strong>+$3,373</strong></td>
+<td><strong>+11.37%</strong></td>
+<td>SKHY +1,131 / ALAB +768 / MU +524 / TSM +485</td>
+</tr>
+<tr>
+<td><strong>IB 小号</strong>（4 只）</td>
+<td>$6,105</td>
+<td><strong>$6,919</strong></td>
+<td><strong>+$813</strong></td>
+<td><strong>+13.32%</strong></td>
+<td>MRVL +438 / SKHY +271 / QQQ +85</td>
+</tr>
+<tr>
+<td><strong>富途 6008</strong>（3 只）</td>
+<td>$9,871</td>
+<td><strong>$10,857</strong></td>
+<td><strong>+$985</strong></td>
+<td><strong>+9.98%</strong></td>
+<td>TWST +420 / TQQQ +314 / EWZ +252</td>
+</tr>
+<tr>
+<td><strong>富途 7339</strong>（5 只）</td>
+<td>$11,591</td>
+<td><strong>$13,085</strong></td>
+<td><strong>+$1,494</strong></td>
+<td><strong>+12.89%</strong></td>
+<td>GDXU +659 / GOOX +378 / TQQQ +306 / MSTR +96 / RAM +56</td>
+</tr>
+<tr>
+<td><strong>美股四户合计</strong></td>
+<td>$57,248</td>
+<td><strong>$63,913</strong></td>
+<td><strong>+$6,666</strong></td>
+<td><strong>+11.64%</strong></td>
+<td>静态市值口径</td>
+</tr>
+<tr>
+<td><strong>三市场合计</strong></td>
+<td>—</td>
+<td>—</td>
+<td><strong>≈ +¥6.9 万</strong></td>
+<td>—</td>
+<td>A股 +0.73 / 港股 +1.47 / 美股 <strong>+4.73</strong>（万元）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>⚠️ 净值口径更准</strong>：美股四户<strong>净值 11/20 $43,573 → 11/27 $50,136（+15.06%）</strong>，高于静态市值口径的 +11.64%——因为 11/23-11/24 的减仓把融资从 $14,043 降到 <strong>$13,846</strong>，杠杆从 2.01x 降到 <strong>1.27x</strong>，而市值基数同时缩小。<strong>这是「卖飞 + 降杠杆」的正反面：市值口径少赚，净值口径风险收益比改善。</strong></p>
+<p><strong>基准对比</strong>：上证 <strong>+2.06%</strong>、深成 +5.44%、创业板 <strong>+10.48%</strong>、科创50 <strong>+9.35%</strong>、沪深300 +2.74%、恒指 +1.27%、<strong>恒生科技 +3.61%</strong>、QQQ <strong>+6.99%</strong>、SOXL（3x 费半代理）<strong>+18.43%</strong>。<strong>本周组合全面跑赢</strong>：A股 +5.69% 输创业板但赢上证；港股 +8.00% 大幅赢恒科 4.4pt；美股 +11.64% 赢 QQQ 4.7pt、输 SOXL 6.8pt（杠杆已从 2.01x 降至 1.27x，输给 3x ETF 属结构性）。<strong>这是 11-08 以来第一次三市场全部跑赢或接近基准。</strong></p>
+<p><strong>周内节奏</strong>：11-20 → 11-25 是「先涨后崩」（11-25 科创50 -5.12%、159516 盘中 -12.1%、长川 -9.88%），11-26 分化，11-27 全线涨停。<strong>周内低点距 11-20 的跌幅</strong>：中际旭创 -1.3%（几乎没跌破）、天孚 -2.2%、生益 -2.9%、巨石 -3.7%、长川 <strong>-7.7%</strong>、159516 <strong>-12.1%</strong>——<strong>设备是本轮唯一「跌破前低」的环节</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="sec-三、持仓个股一周动态"><span class="sec-emoji">💼</span>三、持仓个股一周动态</h2>
+<blockquote>
+<p><strong>持仓口径（PORTFOLIO.md V2026-11-27-1942）</strong>：A股 5 只（4 ETF + 蓝色光标 1,500 股）；港股通 5 只（金斯瑞 4,000 / 03033 11,600 / 灵宝 2,500 / 百济 100 / 03441 800）；IB 大号 8 只、IB 小号 4 只、富途 6008 3 只、富途 7339 5 只。<strong>任务模板所列的中际旭创、天孚通信、生益科技、长川科技、中国巨石、建滔积层板、长飞光纤已于 10-14 / 11-16 清仓，本报告一律归入「跟踪池」并明确标注，不代表持仓。</strong></p>
+</blockquote>
+<h3>3.1 A股（在持仓：4 ETF + 蓝色光标）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标的</th>
+<th>11-20</th>
+<th>11-27</th>
+<th>周涨跌</th>
+<th>周内高/低</th>
+<th>本周要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>159866 日经ETF</strong></td>
+<td>1.428</td>
+<td><strong>1.484</strong></td>
+<td><strong>+3.92%</strong></td>
+<td>+4.6% / -1.7%</td>
+<td>日经随美债利率与日元波动，QDII 溢价未见异常</td>
+</tr>
+<tr>
+<td><strong>513300 纳指ETF</strong></td>
+<td>2.523</td>
+<td><strong>2.600</strong></td>
+<td>+3.05%</td>
+<td>+3.6% / -4.3%</td>
+<td>跟踪 QQQ +6.99%，<strong>折价/溢价吞噬约 4pt</strong>，为五只中最弱</td>
+</tr>
+<tr>
+<td><strong>159655 标普500ETF</strong></td>
+<td>1.854</td>
+<td><strong>1.926</strong></td>
+<td>+3.88%</td>
+<td>+4.2% / -2.6%</td>
+<td>标普 7,297.49（周 +1.70%），<strong>溢价贡献明显</strong></td>
+</tr>
+<tr>
+<td><strong>588710 科创半导体设备ETF</strong></td>
+<td>0.705</td>
+<td><strong>0.764</strong></td>
+<td><strong>+8.37%</strong></td>
+<td>+8.4% / <strong>-11.1%</strong></td>
+<td>周内振幅 19.5%，<strong>11-25 单日 -8.7% 后三连阳修复</strong>；成分中存储原厂 capex 逻辑（大摩把 2027 DRAM WFE 从 30% 上调到 40%）为核心变量</td>
+</tr>
+<tr>
+<td><strong>300058 蓝色光标</strong></td>
+<td>10.810</td>
+<td><strong>12.180</strong></td>
+<td><strong>+12.67%</strong></td>
+<td>+13.0% / -2.6%</td>
+<td>组合内最强；AI 营销叙事 + 传媒板块轮动，<strong>PE(TTM) 146.6 的高估值特征未变</strong>，波动率显著高于 ETF</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>结构读数</strong>：五只<strong>全部为正</strong>，但性质分两类——<strong>三只 QDII（+3.05%~+3.92%）是「跟涨不足」</strong>（对应指数 +3.65%~+6.99%，溢价/折价与汇率吃掉 0.5-4pt），<strong>588710 与蓝色光标是「真 alpha」</strong>（+8.37% / +12.67%）。这意味着 A股账户本周的 +5.69% 里，<strong>约 62% 来自 588710 与蓝色光标（合计贡献 ¥4,126 / ¥7,259）</strong>。</li>
+<li><strong>风险</strong>：蓝色光标单只已占总市值 <strong>13.6%</strong>（18,270 / 134,816），是账户里唯一「高估值、高波动、非 ETF」的持仓，<strong>与「A股以 ETF 为主」的原设定不一致</strong>，需单独设防线。</li>
+</ul>
+<h3>3.2 港股通（在持仓：金斯瑞 / 恒生科技ETF / 灵宝黄金 / 百济 / 南方东西精选）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标的</th>
+<th>11-20</th>
+<th>11-27</th>
+<th>周涨跌</th>
+<th>周内高/低</th>
+<th>本周要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>01548 金斯瑞</strong>（4,000 股，占 51.1%）</td>
+<td>27.76</td>
+<td><strong>29.72</strong></td>
+<td><strong>+7.06%</strong></td>
+<td><strong>+17.9%</strong> / -5.1%</td>
+<td>第一大持仓，周内振幅 23%；11-26 曾冲至 32.73（+17.9%）后回落，<strong>创新药板块整体反弹</strong>为主要驱动</td>
+</tr>
+<tr>
+<td><strong>03033 南方恒生科技</strong>（11,600）</td>
+<td>3.438</td>
+<td><strong>3.564</strong></td>
+<td>+3.66%</td>
+<td>+4.1% / -4.0%</td>
+<td>恒科 +3.61%，<strong>几乎完全跟指数</strong></td>
+</tr>
+<tr>
+<td><strong>03330 灵宝黄金</strong>（2,500）</td>
+<td>12.18</td>
+<td><strong>14.32</strong></td>
+<td><strong>+17.57%</strong></td>
+<td>+19.6% / -1.5%</td>
+<td><strong>组合最强</strong>；金价与黄金股同步走强，GDXU 本周 +50.15% 是同一驱动</td>
+</tr>
+<tr>
+<td><strong>06160 百济神州</strong>（100）</td>
+<td>230.80</td>
+<td><strong>256.60</strong></td>
+<td><strong>+11.18%</strong></td>
+<td>+13.3% / -0.5%</td>
+<td>观察仓，<strong>周内几乎单边上行（低点仅 -0.5%）</strong></td>
+</tr>
+<tr>
+<td><strong>03441 南方东西精选</strong>（800）</td>
+<td>13.68</td>
+<td><strong>13.69</strong></td>
+<td>+0.07%</td>
+<td>+0.5% / -1.8%</td>
+<td>红利属性，<strong>全周几乎不动</strong>，起压舱石作用</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>结构读数</strong>：<strong>「创新药 + 黄金」双主线同时发力</strong>是本轮港股通 +8.00% 的全部来源（金斯瑞 +7,840、灵宝 +5,350、百济 +2,580 = 15,770，占总变动 17,240 的 91%）。<strong>11/16 清仓建滔 + 长飞之后，账户的行业属性已从「AI 硬件」切换到「创新药 + 黄金 + 红利」</strong>——本周这个切换是对的（建滔 +4.36%、长飞 +8.03%，均跑输金斯瑞/灵宝）。</li>
+<li><strong>风险</strong>：金斯瑞单只占比 <strong>51.1%</strong>，<strong>集中度问题没有解决，只是换了个行业</strong>。若创新药板块回调，账户没有对冲。</li>
+</ul>
+<h3>3.3 美股（在持仓：SKHY / MU / ALAB / TSM / VST / QQQ / BUG / IBKR / MRVL / TWST / TQQQ / EWZ / GOOX / MSTR / GDXU / RAM）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标的</th>
+<th>账户</th>
+<th>11-20</th>
+<th>11-27</th>
+<th>周涨跌</th>
+<th>本周要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SKHY</strong></td>
+<td>大 71 + 小 17 = 88</td>
+<td>103.57</td>
+<td><strong>119.50</strong></td>
+<td><strong>+15.38%</strong></td>
+<td><strong>第一权重（两户合计 $10,516）</strong>；海力士韩股 11-27 +5.51% 至 111.1 万韩元，<strong>每日回购申报量 35 万→70 万股（翻倍）</strong>、2026 年拟返还约 100 万亿韩元（30 万亿现金分红 + 60 万亿回购注销）；已提议参与谷歌 TPU 定制 HBM 设计。目标价：小摩 290 万 / 花旗 243 万（前 300 万）/ 高盛 200 万（前 350 万）韩元</td>
+</tr>
+<tr>
+<td><strong>MU</strong></td>
+<td>大 10</td>
+<td>594.51</td>
+<td><strong>646.95</strong></td>
+<td>+8.82%</td>
+<td>周内高 <strong>+21.2%</strong>（11-23 单日 +19.04% 至 707.70）后回吐；<strong>法巴降级至中性、TP 1,700→775（-54.4%）</strong>，理由为 Rubin Ultra HBM 降至 192GB、Vera LPDDR 降至 768GB、中国产能爬坡；花旗维持 TP 1,300；<strong>26 份长协覆盖 2030 年 35% 以上营收、75% 有定价框架</strong>，351.6 亿回购 12-09 起可执行</td>
+</tr>
+<tr>
+<td><strong>ALAB</strong></td>
+<td>大 29</td>
+<td>180.35</td>
+<td><strong>206.84</strong></td>
+<td>+14.69%</td>
+<td><strong>Trainium3n 用 320 通道 Scorpio X 单交换平面</strong>，ASIC 集群扩张的直接受益件；11-23 单日 +23.16%</td>
+</tr>
+<tr>
+<td><strong>TSM</strong></td>
+<td>大 14</td>
+<td>318.71</td>
+<td><strong>353.34</strong></td>
+<td>+10.87%</td>
+<td><strong>维持 2026 年 600-640 亿美元 capex、明确「未遭砍单、未调整出货」</strong>——全周最硬的底部信号；CoWoS 2027 年 200 万片（+80%）</td>
+</tr>
+<tr>
+<td><strong>VST</strong></td>
+<td>大 31</td>
+<td>115.25</td>
+<td><strong>122.65</strong></td>
+<td>+6.42%</td>
+<td>电力股；瑞银测算 2027 年算力需 57GW 而可用仅 38GW（缺口 33%）、2028 年 76GW/50GW（34%）；高盛测算美国 2028 年新增 52GW 用电、单栋平均容量 31MW→49MW</td>
+</tr>
+<tr>
+<td><strong>QQQ</strong></td>
+<td>大 4 + 小 2 = 6</td>
+<td>608.45</td>
+<td><strong>650.99</strong></td>
+<td><strong>+6.99%</strong></td>
+<td>纳指 24,129.50（+2.31% 单日）；<strong>NDX 期货 6 周减仓 17%（2022 熊市以来最大）</strong>、期权仓位处 5 年最偏空</td>
+</tr>
+<tr>
+<td><strong>BUG</strong></td>
+<td>大 10</td>
+<td>45.03</td>
+<td><strong>49.25</strong></td>
+<td>+9.37%</td>
+<td>网安 ETF，<strong>全周低点仅 +0.5%</strong>（未跌破 11-20），防御属性验证</td>
+</tr>
+<tr>
+<td><strong>IBKR</strong></td>
+<td>大 3.2656 + 小 2.7112</td>
+<td>71.19</td>
+<td><strong>78.23</strong></td>
+<td>+9.89%</td>
+<td>高 beta 券商股，跟随风险偏好修复</td>
+</tr>
+<tr>
+<td><strong>MRVL</strong></td>
+<td>小 24</td>
+<td>122.28</td>
+<td><strong>140.54</strong></td>
+<td>+14.93%</td>
+<td>周内高 +22.7%；定制 ASIC + 光 DSP 双属性，11-24 减仓 27 股（17@130.41 + 10@141.95）后剩 24 股</td>
+</tr>
+<tr>
+<td><strong>TWST</strong></td>
+<td>6008 64（65.7%）</td>
+<td>103.32</td>
+<td><strong>109.88</strong></td>
+<td>+6.35%</td>
+<td>合成生物学，<strong>账户第一大且唯一非科技</strong>；11-23 时 -28.7% 修复至 -23.8%</td>
+</tr>
+<tr>
+<td><strong>TQQQ</strong></td>
+<td>6008 41 + 7339 40 = 81</td>
+<td>41.20</td>
+<td><strong>48.85</strong></td>
+<td><strong>+18.57%</strong></td>
+<td><strong>11/27 新建的两笔（49.109 / 49.10）</strong>；保证金率从 GDXU 的 100% 降至 45%，是两户 MMR 率从 86%/82% 降到 71%/73% 的直接原因</td>
+</tr>
+<tr>
+<td><strong>EWZ</strong></td>
+<td>6008 55</td>
+<td>28.54</td>
+<td><strong>33.12</strong></td>
+<td><strong>+16.05%</strong></td>
+<td>巴西 ETF，11/27 从 25 加至 55 股（@≈33.73），<strong>加在周内高位</strong></td>
+</tr>
+<tr>
+<td><strong>GOOX</strong></td>
+<td>7339 158（52.9%）</td>
+<td>40.45</td>
+<td><strong>42.84</strong></td>
+<td>+5.91%</td>
+<td>2x 谷歌；<strong>谷歌直采 HBM、TPU 约 100 家客户</strong>为核心叙事</td>
+</tr>
+<tr>
+<td><strong>MSTR</strong></td>
+<td>7339 25</td>
+<td>77.80</td>
+<td><strong>81.62</strong></td>
+<td>+4.91%</td>
+<td>周内高 +17.5%、低 -9.6%，波动最大；加密资产敞口</td>
+</tr>
+<tr>
+<td><strong>GDXU</strong></td>
+<td>7339 33（清仓中）</td>
+<td>39.84</td>
+<td><strong>59.82</strong></td>
+<td><strong>+50.15%</strong></td>
+<td><strong>全组合最强</strong>；11/23 卖 66 股 @52.10、11/27 卖 30 股 @58.25（6008 已清零）；<strong>剩下的 33 股是「100% 保证金、零缓冲贡献」的尾巴</strong></td>
+</tr>
+<tr>
+<td><strong>RAM</strong></td>
+<td>7339 81</td>
+<td>3.605</td>
+<td><strong>4.29</strong></td>
+<td>+19.00%</td>
+<td>2x DRAM ETF，仅 $347 市值，<strong>纯衰减品</strong>（成本 9.97，-57.9%）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>结构读数</strong>：<strong>存储链（SKHY 88 + MU 10 + RAM 81 + DRAM 跟踪）是本轮最大赢家</strong>；<strong>设备链在持仓里几乎为零</strong>（LRCX/AMAT/TER 均属跟踪池，本周 +5.14% / +6.41% / +8.95%，<strong>跑输 SOXL +18.43%</strong>，印证「设备受 capex 增速压制」）。</li>
+<li><strong>11/23-11/24 的减仓复盘</strong>：IB 大号 11 笔（清 BE/CLS/LITE/CIEN，减 SKHY 91→71、MU 12→10、TSM 17→14、VST 41→31），已实现 <strong>-$8,739.53</strong>；IB 小号 4 笔，已实现 <strong>-$7,153.89</strong>。<strong>事后看，被清的四只本周涨幅都很高</strong>（BE +14.49%、CLS +0.71%、LITE +11.74%、CIEN +9.48%），"卖飞"代价约 $1,970（占净值 3.8%）；<strong>换回的是 ELV 从 $7,115 升至 $11,580（IB 大号）、全体系预警账户从 2 户降到 0 户</strong>——<strong>用 3.8% 的净值换 1:5 的缓冲，这笔交易在风控上是对的。</strong></li>
+</ul>
+<h3>3.4 跟踪池（非持仓，产业链参照）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标的</th>
+<th>11-20</th>
+<th>11-27</th>
+<th>周涨跌</th>
+<th>持仓状态</th>
+<th>本周要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中际旭创</td>
+<td>393.20</td>
+<td><strong>516.15</strong></td>
+<td><strong>+31.27%</strong></td>
+<td>❌ 10-14 清仓</td>
+<td>涨停；大摩确认 2027 合同量价、客户加订 1.6T；<strong>纳入恒生科技 12-07 生效</strong>；月内仍 -6.66%</td>
+</tr>
+<tr>
+<td>天孚通信</td>
+<td>102.18</td>
+<td><strong>160.52</strong></td>
+<td><strong>+57.10%</strong></td>
+<td>❌ 已清仓</td>
+<td><strong>全组合最强</strong>；NPO 2027 落地（纳真 150mW 样品进 ELSFP、昂纳 2027 部署）；5 日 +57.10%</td>
+</tr>
+<tr>
+<td>生益科技</td>
+<td>58.37</td>
+<td><strong>68.04</strong></td>
+<td>+16.57%</td>
+<td>❌ 已清仓</td>
+<td>三季报毛利率 41.6%（+9.0pct）、增量毛利率 71%；高盛 TP 255 元（50.4x 2027PE）</td>
+</tr>
+<tr>
+<td>长川科技</td>
+<td>178.09</td>
+<td><strong>200.62</strong></td>
+<td>+12.65%</td>
+<td>❌ 已清仓</td>
+<td>涨停；大摩「测试设备比其他设备维持更久」+ 爱德万产能目标 2 万台（现 5,000+）；<strong>周内低点 -7.7%</strong></td>
+</tr>
+<tr>
+<td>中国巨石</td>
+<td>26.20</td>
+<td><strong>28.42</strong></td>
+<td>+8.47%</td>
+<td>❌ 已清仓</td>
+<td>涨停；<strong>丰田织机配额 2026-2028 锁定 &gt;75%</strong>，玻纤布交期 2→4 周；位置最健康（月内 +2.67%）</td>
+</tr>
+<tr>
+<td>建滔积层板</td>
+<td>22.96</td>
+<td><strong>23.96</strong></td>
+<td>+4.36%</td>
+<td>❌ 11-16 清仓</td>
+<td>周内高 +13.7%/低 -10.2%；月内 <strong>-30.91%</strong> 为全组合最弱，弹性最大</td>
+</tr>
+<tr>
+<td>长飞光纤</td>
+<td>72.20</td>
+<td><strong>78.00</strong></td>
+<td>+8.03%</td>
+<td>❌ 11-16 清仓</td>
+<td>周内高 +13.4%/低 -8.2%；Lumentum 6 年 InP 长协至 2031 支撑光纤景气</td>
+</tr>
+<tr>
+<td>159516 半导设备ETF</td>
+<td>0.513</td>
+<td><strong>0.505</strong></td>
+<td><strong>-1.56%</strong></td>
+<td>❌ 已清仓</td>
+<td><strong>唯一周内为负的宽基</strong>（低点 -12.1%）；设备=「capex 增速」的函数</td>
+</tr>
+<tr>
+<td>588200 科创芯片ETF</td>
+<td>0.815</td>
+<td><strong>0.926</strong></td>
+<td>+13.62%</td>
+<td>❌ 已清仓</td>
+<td>月内 <strong>+19.48%</strong> 转正</td>
+</tr>
+<tr>
+<td>515880 通信ETF</td>
+<td>0.362</td>
+<td><strong>0.421</strong></td>
+<td>+16.30%</td>
+<td>❌ 11-06 清仓</td>
+<td>深坑反弹形态（月内 -2.55%）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>一个值得记住的对照</strong>：<strong>跟踪池本周全线大涨（+8%~+57%），而 A股实盘只有 +5.69%</strong>——因为 10-14 清仓后的资金停在 QDII 与 ETF 上。这不是「该不该清仓」的问题（10-14 的清仓避开了 10-14 至 11-20 的 -20%~-35%），而是<strong>「什么时候回补」的问题：本周的信号（2027 合同锁价 + 三季报 71% 增量毛利率）正是当初清仓时所缺的那类证据。</strong></p>
+</blockquote>
+<hr />
+<h2 id="sec-四、投行评级变化台账（本"><span class="sec-emoji">🏦</span>四、投行评级变化台账（本周全部）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>机构</th>
+<th>标的</th>
+<th>评级变化</th>
+<th>目标价</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11-22</td>
+<td>高盛</td>
+<td>三星电子</td>
+<td>维持买入</td>
+<td>50 万→<strong>35 万韩元（-30%）</strong></td>
+<td>2027 缺口最深、但估值打 2028；HBM 收入份额 43%/43%</td>
+</tr>
+<tr>
+<td>11-22</td>
+<td>高盛</td>
+<td>SK 海力士</td>
+<td>维持买入</td>
+<td>350 万→<strong>200 万韩元（-43%）</strong></td>
+<td>目标 PE 7x→<strong>5x</strong>；2027 DRAM ASP +32%、2028 -19%</td>
+</tr>
+<tr>
+<td>11-22</td>
+<td>高盛</td>
+<td>铠侠</td>
+<td>维持买入</td>
+<td>39,000→<strong>21,000 日元</strong></td>
+<td>FY28/29 营业利润下调 15%/30%；美元均价 2027 年 4-6 月起回落</td>
+</tr>
+<tr>
+<td>11-24</td>
+<td>摩根士丹利</td>
+<td>中际旭创</td>
+<td>维持增持</td>
+<td><strong>HKD 1,385（维持）</strong></td>
+<td>2027 合同量价已确认、加订 1.6T 削 800G；2027 EPS 59.89 元<strong>低于一致预期 65.51 元</strong></td>
+</tr>
+<tr>
+<td>11-24</td>
+<td>摩根士丹利</td>
+<td>Meta</td>
+<td>维持超配</td>
+<td>820→<strong>720 美元</strong></td>
+<td>2027 总成本上调 140 亿至约 2,270 亿；EPS 下调 13%/11%</td>
+</tr>
+<tr>
+<td>11-24</td>
+<td>摩根大通</td>
+<td>Meta</td>
+<td>维持超配</td>
+<td>940→<strong>775 美元</strong></td>
+<td>capex 2,550 亿（+78%）维持</td>
+</tr>
+<tr>
+<td>11-26</td>
+<td><strong>法国巴黎银行</strong></td>
+<td><strong>美光</strong></td>
+<td><strong>跑赢大盘 → 中性（降级）</strong></td>
+<td>1,700→<strong>775 美元（-54.4%）</strong></td>
+<td>Rubin Ultra HBM 降至 192GB、Vera LPDDR 降至 768GB、中国产能爬坡</td>
+</tr>
+<tr>
+<td>11-26</td>
+<td>花旗</td>
+<td>英伟达</td>
+<td>维持买入</td>
+<td>225→<strong>240 美元（上调）</strong></td>
+<td>2028 EPS 16.05 维持，目标 PE 14x→15x；<strong>明确质疑「AI 存储需求大幅下降」</strong></td>
+</tr>
+<tr>
+<td>11-26</td>
+<td>花旗</td>
+<td>SK 海力士</td>
+<td>维持</td>
+<td>300 万→<strong>243 万韩元</strong></td>
+<td>2027 DRAM 合约价上调，但营业利润预估下调 3.8%（NAND 拖累）</td>
+</tr>
+<tr>
+<td>11-26</td>
+<td>摩根士丹利</td>
+<td>2027 DRAM WFE 增速</td>
+<td>上调</td>
+<td>30%→<strong>40%</strong></td>
+<td>「测试设备强劲增长将比其他设备维持更久」</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td><strong>高盛</strong></td>
+<td><strong>生益科技</strong></td>
+<td><strong>维持买入</strong></td>
+<td><strong>255 元（50.4x 2027PE）</strong></td>
+<td>增量收入毛利率 71%，全 A 覆铜板最高目标倍数</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>野村</td>
+<td>生益 / 深南 / 中际旭创</td>
+<td>列入买入清单</td>
+<td>未给目标价</td>
+<td>「AI 硬件链」组合</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>摩根士丹利</td>
+<td>是德科技</td>
+<td>维持</td>
+<td>425→<strong>400 美元</strong></td>
+<td>核心订单 +49%、订单出货比 1.17；2-3 亿积压受元件约束</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>摩根士丹利</td>
+<td>升特半导体</td>
+<td>维持平配</td>
+<td>176→<strong>157 美元</strong></td>
+<td>光子晶圆厂前期成本拖累毛利率（64.3% 低于买方预期）</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>摩根士丹利</td>
+<td>索泰克</td>
+<td>维持平配</td>
+<td><strong>140 欧元</strong></td>
+<td>2027 财年光子收入指引上调至「3 倍以上」</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>大摩 / 伯恩斯坦 / 高盛</td>
+<td>戴尔</td>
+<td>维持</td>
+<td><strong>408 / 580（前 650）/ 510 美元</strong></td>
+<td>AI 订单 602 亿、积压 1,323 亿；大摩估 FQ4 AI 服务器收入 290 亿（公司指引 235 亿，高 23%）</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>伯恩斯坦</td>
+<td>慧与</td>
+<td>维持</td>
+<td>—</td>
+<td>云与 AI 指引上调至 30-40%，OPM 约 14%（低于预期 15.2%）</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>花旗</td>
+<td>美光</td>
+<td>维持买入</td>
+<td><strong>1,300 美元</strong></td>
+<td>与法巴 775 美元形成 1.7 倍分歧</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>小摩 / 花旗 / 高盛</td>
+<td>SK 海力士</td>
+<td>维持</td>
+<td><strong>290 万 / 243 万 / 200 万韩元</strong></td>
+<td>三家目标价差 1.45 倍</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>花旗</td>
+<td>闪迪</td>
+<td>维持</td>
+<td><strong>262.50 美元</strong></td>
+<td>2027 NAND ASP +25%、SSD +50%，1.2ZB 机会「无下行风险」</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>高盛</td>
+<td>味之素</td>
+<td>维持</td>
+<td><strong>5,900 日元（倍数 31x→27x）</strong></td>
+<td>ABF 膜；功能材料 Q2 事业利润 +86%</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>花旗</td>
+<td>景硕 / 京元电子 / 广达</td>
+<td>维持买入</td>
+<td><strong>950 / 286 / 450 新台币</strong></td>
+<td>载板、AI 测试满载、AI 服务器代工</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>摩根大通</td>
+<td>世纪互联</td>
+<td>维持</td>
+<td>15→<strong>12.50 美元</strong></td>
+<td>中国 IDC</td>
+</tr>
+<tr>
+<td>11-27</td>
+<td>花旗</td>
+<td>Workday</td>
+<td>维持</td>
+<td>201→<strong>188 美元</strong></td>
+<td>应用软件</td>
+</tr>
+<tr>
+<td>11-28</td>
+<td><strong>汇丰</strong></td>
+<td><strong>惠普</strong></td>
+<td><strong>下调至「持有」（降级）</strong></td>
+<td><strong>29.40 美元</strong></td>
+<td>新财年 EPS 指引中值 3.30 &lt; 市场 3.46；<strong>PC 均价 +59.9% 但个人系统 OPM 仅 3.0%</strong></td>
+</tr>
+<tr>
+<td>11-28</td>
+<td>高盛</td>
+<td>日本半导体设备板块</td>
+<td><strong>目标 EV/EBITDA 18x→12x</strong></td>
+<td>—</td>
+<td>不再为「行业订单增长」付溢价，只为「交付/耗材/提价」付溢价；单独重申 Lasertec/迪思科买入</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本周评级台账读数</strong>：<strong>共 26 条，其中降级 2 条（美光、惠普）、目标价下调 12 条、上调 2 条（英伟达 225→240、DRAM WFE 增速 30%→40%）。</strong> 三个结构性特征：① <strong>降级的都是「中游」</strong>（存储原厂、PC/服务器整机），<strong>上调的是「上游材料」与「测试环节」</strong>（生益 50.4x、DRAM WFE +40%）；② <strong>同一标的目标价分歧扩大到 1.45-1.7 倍</strong>（SKHY 三家 200-290 万韩元、MU 两家 775-1,300 美元），说明卖方对「2027 紧、2028 松」的时间差定价完全不同；③ <strong>持仓个股（SKHY/MU/ALAB/TSM/VST）本周没有一家被降级</strong>，被降级的美光仍是「维持买入 + TP 1,300」与「降至中性 + TP 775」并存。</p>
+<hr />
+<h2 id="sec-五、产业链关键信号"><span class="sec-emoji">🔗</span>五、产业链关键信号</h2>
+<h3>5.1 存储（HBM / DRAM / NAND / eSSD）</h3>
+<p><strong>三条线、三种定价机制，本周被四家机构同时确认。</strong></p>
+<ul>
+<li><strong>HBM</strong>：2027 年缺口 <strong>7%</strong>、均价同比 <strong>+100% 以上</strong>、市场规模 <strong>2,000 亿美元</strong>（2028 年 2,370 亿）；HBM4 从 base die 起集成逻辑功能，<strong>内存与加速器架构必须更早对齐</strong> → <strong>SK 海力士已提议参与谷歌下一代 TPU 定制 HBM 设计</strong>，三星继续绑定博通（7 月 MOU）。<strong>三星 4Q26 HBM 营收 145 亿美元（环比 +74%），首次反超海力士（约 77 亿）</strong>。</li>
+<li><strong>DRAM</strong>：服务器长协托底——三星 <strong>2027-2029 产能大部被 LTA 锁定</strong>、部分客户要求延至 <strong>2031 年</strong>，目标 60-70% 中长期产能纳入 LTA（含 deposit + price collar）；海力士 <strong>14 家客户 LTA 锁定 2027-2028 年 50% 以上产能</strong>；美光 <strong>26 份长协覆盖 2030 年 35% 以上营收</strong>。价格：<strong>4Q26 +10~15%、1Q27 +3~8%</strong>，2027 下半年趋稳。</li>
+<li><strong>NAND</strong>：第一个「破」的品类——<strong>集邦把 4Q26 合同涨幅从 15-20% 砍到 8-13%</strong>，<strong>1Q27 0~-5%、2Q27 转跌</strong>；原因写得很具体：<strong>中国 CSP 因 GPU 短缺 + 库存偏高 + token 价格战，削减 2027 年企业级 SSD 订单，削减量超过北美新增</strong>。对冲项：<strong>SSD 正从「存数据」变成「承接 KV cache」</strong>（海力士测算 100 万 token × 1,024 并发 = <strong>13.2TB KV cache</strong>）；<strong>三星面向 Vera Rubin 的 PCIe 6 SSD 提前量产、订单规模扩至以往 2-3 倍</strong>。</li>
+<li><strong>供给纪律</strong>：SK 海力士以债转股拿下<strong>铠侠 14.1%</strong>（12-04 完成），NAND 从「三家混战」变「韩日联盟 vs 三星」（合计 33-36% &gt; 三星 25-28%）；三星 <strong>500 层以上 V11 NAND 已开发</strong>（容量 +50% 至 1.5Tb、理论每比特成本 -33%，试产良率约 30%，2027 商业化）——<strong>这两件事方向相反：前者托价、后者压价</strong>。</li>
+<li><strong>终端反噬</strong>：<strong>惠普 FQ4 电脑均价 +59.9%、个人系统营业利润 -41.5%、OPM 降至 3.0%</strong>（45 个季度新低）；<strong>2026Q4 中低端安卓手机存储成本占比约 50%、16GB/512GB 笔电相关成本超 50%</strong>；野村预计 <strong>2027 年手机出货 -12.1%（9.24 亿部）、PC -12.6%、消费类存储供应 -30~40%</strong>；<strong>韩国 Karrot 平台「RAM」搜索量 +90%、交易量 +63%</strong>——「芯片理财」是涨价末期的散户指标。</li>
+</ul>
+<div class="signal-card"><div class="sc-title"><strong><span class="num">5.</span>2 光模块 / CPO / NPO</strong></div><ul>
+<li><strong>需求端被长约锁死</strong>：<strong>AAOI 22 亿美元长协</strong>（2027 年 15 亿 800G + 2028-29 年 7 亿激光器，客户预测四年需求可能超 <strong>100 亿美元</strong>）、<strong>Coherent 5 年约 200 亿美元 PhotonLink 长协</strong>、<strong>Lumentum 部分 InP 到 2028 年仍缺 30%</strong>、<strong>200G EML 订单排到 2027 年</strong>。<strong>结论：需求不足是当前市场最被高估的风险，真正的风险是「交付不出来」。</strong></li>
+<li><strong>瓶颈换人</strong>：<strong>MLCC 交期 40 周（平衡 12 周）</strong>正限制 Lumentum 部分 1.6T 生产，<strong>2027Q1 才可能明显改善</strong>；<strong>ABF 48-56 周</strong>；<strong>激光器扩产到 2028</strong>。→ <strong>1.6T 放量曲线往后推一个季度</strong>，直接影响 2026 年报「在手订单」与 2027 一季报「收入确认」之间的缺口。</li>
+<li><strong>CPO / NPO 时点</strong>：野村「CPO 采用可能进一步推迟、NPO 更积极」；小摩「CPO 放缓，HVDC/3D 封装 2028 年放量」；<strong>纳真 150mW CW 样品已在 ELSFP 中做 NPO 测试</strong>（2027 年 75mW/100mW 各占产量一半、芯片出货 1.3-1.5 亿颗，为 2026 年的 4-5 倍）、<strong>昂纳「2027 开始部署、2028 明显增长，驱动力是英伟达以外客户」</strong>、<strong>升特 FY2028H2 首笔 NPO 收入</strong> → <strong>基准情形：NPO 2027 落地、CPO 2028 放量。</strong></li>
+<li><strong>估值</strong>：美银口径<strong>光模块/CPO/被动元件 PE 自 6-30 以来下降 73-80%</strong>，<strong>头部光通信 2027 PE 已降至 8-12 倍、营业利润率约 45%</strong>——「低估值能否兑现，取决于 45% 的 OPM 能否维持」。</li>
+</ul></div>
+<h3>5.3 半导体设备</h3>
+<p><strong>唯一「被上修却仍在跌」的环节——这个背离是本周最重要的赔率点。</strong></p>
+<ul>
+<li><strong>上修</strong>：大摩把 <strong>2027 年 DRAM WFE 从 30% 上调到 40%</strong>，并称<strong>测试设备增长比其它设备维持更久</strong>；花旗按情景测算 <strong>2026 年 AI 相关晶圆厂设备支出 +74%~94%，2028 年占设备总支出 64-66%</strong>。</li>
+<li><strong>产能与交期</strong>：<strong>爱德万</strong> SoC 测试机长期年产能目标 <strong>2 万台</strong>（现 5,000+）；<strong>东京电子</strong>探针台 FY2027.3 销售 <strong>+60% 以上</strong>，质量流量控制器与特殊部件偏紧；<strong>FCBGA 载板设备交期 6→30 个月</strong>（部分大厂预付款锁产能），日本零部件等待约 6 个月。</li>
+<li><strong>估值</strong>：<strong>高盛把日本设备板块目标 EV/EBITDA 18x→12x（-33%）</strong>，但单独重申 Lasertec（销售 +45%）、迪思科（耗材 +25%）买入——<strong>市场不再为「行业订单增长」付溢价，只为「交付/耗材/提价」付溢价</strong>。</li>
+<li><strong>背离读数</strong>：LRCX <strong>+5.14%</strong>、AMAT <strong>+6.41%</strong>、TER <strong>+8.95%</strong>、KLAC <strong>+11.03%</strong>，全部跑输 SOXL <strong>+18.43%</strong>；<strong>159516 周 -1.56%（周内低 -12.1%）是唯一为负的宽基</strong>。<strong>反转条件：12 月台积电/ASML 的 2027 capex 口径落地 + 交期数据不再恶化。</strong></li>
+</ul>
+<div class="signal-card"><div class="sc-title"><strong><span class="num">5.</span>4 PCB / 覆铜板 / 材料</strong></div><ul>
+<li><strong>配额即定价权</strong>：<strong>建滔积层板、中国巨石、南亚塑胶锁定丰田 2026-2028 年 &gt;75% 织机配额</strong>（替代织机做 &gt;7628 良率不足）；<strong>台光电 2027/2028 产能售罄、M7+ 占销售额 65-70%→70-80%</strong>、M10 认证 2026 年底出结果、若原料续涨<strong>考虑 2027Q1 再提价</strong>；<strong>南亚塑胶 10 月电子材料销售额增量中，均价与产品组合贡献 93%</strong>；<strong>景硕 2026Q1-Q2 涨价 3-5%、Q3-Q4 涨价 6-7%</strong>。</li>
+<li><strong>单柜价值量首次被量化</strong>：<strong>传统服务器主板 12-20 层、AI 服务器 30-40 层、计算/交换机板 40-70 层</strong>；<strong>VR200 每柜 CCL 1.5-2 万美元、VR300 3-4 万美元（翻倍）</strong>；<strong>玻纤布交期 2→4 周</strong>；<strong>PCB 加工时间随层数增加约翻倍</strong>。</li>
+<li><strong>风险</strong>：<strong>部分覆铜板供应商在 AI 服务器与高端交换机项目出现质量问题，合格供应商反而减少</strong>（份额向批次一致性好的厂集中）；<strong>下游整机厂毛利率被压</strong>（戴尔 FQ4 基础设施 OPM 指引 14.8%、慧与约 14%、惠普 3.0%），若整机厂「以价换量」，年降压力沿链上回传。</li>
+<li><strong>野村 2027 关键短缺清单</strong>：<strong>存储、CPU、PCB、IC 载板、功率半导体、特种被动元件</strong>——PCB 与载板被同时列为「结构性短缺」。</li>
+</ul></div>
+<div class="signal-card"><div class="sc-title"><strong><span class="num">5.</span>5 超大规模云商 CAPEX</strong></div><ul>
+<li><strong>总量仍在上修</strong>：<strong>大摩 2027 年 capex 同比 +73% 至 1.64 万亿美元、2028 年增速降至 +7%（1.76 万亿）</strong>；<strong>小摩 2027 年 +87%、2028 年 +19%</strong>；<strong>美银（10-29 口径）2026-2028 为 1.03 / 1.58 / 1.87 万亿美元（+99% / +54% / +19%）</strong>；市场年内把 2027 年预测<strong>上调 91%</strong>。</li>
+<li><strong>结构被存储改写</strong>：<strong>存储占云基础设施 capex 从 2026 年 48% 升至 2027 年 53%</strong>，相当于从其他硬件里挤走约 <strong>800 亿美元</strong>量级预算。</li>
+<li><strong>需求侧最硬的背书</strong>：<strong>四大云 RPO 8,150 亿（2025Q2）→ 2.5 万亿美元（2026Q3，3.1 倍）</strong>；亚马逊 2027 年 capex 约 <strong>3,260 亿美元</strong>（花旗）；Meta 2027 年 capex <strong>2,550 亿（+78%）</strong>；<strong>推理已占云业务 AI 收入 50% 以上</strong>。</li>
+<li><strong>约束从芯片移到电力与融资</strong>：<strong>瑞银 2027 年算力需 57GW、可用 38GW（缺口 33%）</strong>；<strong>高盛美国 2028 年新增 52GW（2026 年 18GW），单栋平均 31MW→49MW，但 2028Q3 后投运的容量中取得实质工程进展的不到 50%</strong>；<strong>野村追踪 2028 年约 80GW 项目中已确认的仅约 37GW（46%）</strong>；<strong>2026 年 10 月美国有 146 个数据中心项目延期</strong>，最常见原因是地方反对；<strong>亚马逊已宣布未开工的美国项目中约 80% 位于限制性或不友好州</strong>。</li>
+<li><strong>中国侧对照</strong>：阿里预计 2028 财年云收入 +30-45%（2027 财年 Q2/Q1 为 53%/45%），重心转向国产芯片、<strong>全球算力目标可能从 20GW 下调</strong>；<strong>腾讯 2026Q3 capex 环比 +54% 至 810 亿元，管理层判断现金 capex 可能已见顶</strong>。</li>
+</ul></div>
+<h3>5.6 上游涨价与紧缺信号</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>本周状态</th>
+<th>关键数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>InP / 磷化铟</strong></td>
+<td>极紧</td>
+<td>Lumentum 与 AXT 签 <strong>6 年产能预留至 2031</strong>；2028 年部分产品仍缺 30%；格林斯伯勒第 5 座 InP 厂 2028 年中才提量；<strong>AXT 11-27 +13.73%</strong></td>
+</tr>
+<tr>
+<td><strong>MLCC</strong></td>
+<td>极紧</td>
+<td>交期 <strong>40 周</strong>（平衡 12 周）；4Q26 消费级订单 -20%；短缺扩散到 IC 封装用 0201 尺寸；三星电机预计紧张延续至 2027 年、太阳诱电产能翻倍</td>
+</tr>
+<tr>
+<td><strong>石英 / 低介电布</strong></td>
+<td>极紧</td>
+<td>低介电二代布约 <strong>160 元/米</strong>（与 7628 价差 20 倍）；石英布 250-400 元/米；丰田织机配额锁至 2028</td>
+</tr>
+<tr>
+<td><strong>功率器件</strong></td>
+<td>紧</td>
+<td>台达：功率分立器件短缺仍是出货瓶颈，<strong>2027Q2 前不太可能明显缓解</strong>；HVDC 电源侧柜 4Q26 低个位数营收、2027 年数倍增长</td>
+</tr>
+<tr>
+<td><strong>载板 / ABF</strong></td>
+<td>极紧</td>
+<td>交期 <strong>48-56 周</strong>；FCBGA 设备 6→30 个月；味之素功能材料 Q2 事业利润 +86%</td>
+</tr>
+<tr>
+<td><strong>HDD</strong></td>
+<td>极紧</td>
+<td>交期 <strong>50 周</strong>（平衡 16 周）；希捷 11-27 +7.90%、西数 +7.22%</td>
+</tr>
+<tr>
+<td><strong>铜箔</strong></td>
+<td>紧</td>
+<td>高等级铜箔转产压缩有效产能（JPM）</td>
+</tr>
+<tr>
+<td><strong>光纤光缆</strong></td>
+<td>紧</td>
+<td>住友电工约 80% 光缆、50-60% 光器件已获长约覆盖，客户要求增加采购；「先签合同再扩产、用客户资金分担投资」</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-六、风险提示"><span class="sec-emoji">⚠️</span>六、风险提示</h2>
+<p><strong>1｜融资风险（最硬的一条，且未被涨停证伪）</strong>
+CDS 全线创高（超大规模云 171.8bp、芯片厂 162.7bp、甲骨文 316bp、CoreWeave 1,300-1,332bp、软银 516bp）；<strong>按 CDS 口径甲骨文可建容量砍 41%、CoreWeave 砍 63%</strong>；<strong>五大云 CY27-28 融资缺口基准 5,950 亿美元、2027-2031 需股权 2.9 万亿美元</strong>；<strong>FCF 2027H1 见底（汇丰）</strong>。含义：<strong>即使没有一家客户取消合同，建设也可能放缓——订单不等于收入，提货才等于收入。</strong></p>
+<p><strong>2｜「涨价吃掉需求」已从预测变成财报事实</strong>
+惠普均价 +59.9% / 个人系统 OPM 3.0%；野村 2027 年手机 -12.1%、PC -12.6%、消费类存储供应 -30~40%；中国 CSP 削减 2027 年 eSSD 采购超过北美新增。<strong>这条链会通过「通用服务器 -15%」传导到传统 800G/400G 光模块需求池。</strong></p>
+<p><strong>3｜现货与合约的双轨撕裂（GPU 与存储同时出现）</strong>
+Nebius B300 现货 7 日 -64.8%~-80.8%、H200 单日 -50.3%；存储 DDR5 RDIMM 20 日 -13.9%、512Gb TLC 30 日 -23.4%。<strong>现货是边际需求的温度计</strong>：若 12 月现货继续走低而合约不动，「需求分层」会向「需求收缩」演化。</p>
+<p><strong>4｜2028 年的「悬崖」已被量化</strong>
+集邦 2028Q1 常规 DRAM 转跌（悲观 2027Q4）；高盛 2028 年 DRAM -19%、NAND -21%，DRAM 缺口降至 1.2%；若 2028 年云厂 capex 零增长，存储支出较基准少 550 亿美元、-10% 少 990 亿、-20% 少 1,440 亿。<strong>本期所有上修都在 2027、所有下修都在 2028——跨年持有必须按两年拆开算。</strong></p>
+<p><strong>5｜NAND 的中期供给压力被低估</strong>
+三星 500 层 V11（理论成本 -33%、良率约 30%、2027 商业化）+ 长江存储扩产 + 300 层以上工艺提升产出；美银明确「NAND 中期供给压力较大」。<strong>DRAM 的紧缺叙事不能平移到 NAND</strong>；闪迪 +15.96% 更多来自「AI 用 NAND 需求」而非「供给缺口」。</p>
+<p><strong>6｜算力资产折旧与「旧卡促销」</strong>
+H200 从稀缺变成 5 美元/GPU·时促销、Anthropic 不续约 5 万张；<strong>GPU 折旧曲线陡于财务模型</strong>（Ares 提示融资未反映过时风险）。<strong>neocloud 的再投资能力（长川/设备 ETF 的订单来源）与此直接相关。</strong></p>
+<p><strong>7｜政策与管制</strong>
+美国国会拟加强先进芯片出口审批审查、要求位置核验、协调盟友限制设备与服务；<strong>已立法的对外投资管制拟 2027 年扩围</strong>；<strong>MATCH 法案可能同时覆盖新机销售与存量设备维护服务</strong>（荷兰反对）。量化影响：若受限需求无替代，<strong>2027-2030 年每年推迟 0.9-2.4GW 算力、减少 50-100 万颗 GPU 需求，台积电营收最大降幅 3-4%</strong>。</p>
+<p><strong>8｜估值本身的脆弱点</strong>
+光通信 OPM 约 45%、存储约 80%，均为历史高位；<strong>8-12 倍 2027 PE 的前提是 45% 的 OPM 能维持</strong>——若年降幅度超预期 3-5 个百分点，PE 会从「低估」变成「合理」。</p>
+<p><strong>9｜组合自身风险（与行情无关）</strong>
+① <strong>港股通金斯瑞单只占 51.1%</strong>，行业从「AI 硬件」换成「创新药」但集中度未降；② <strong>A股蓝色光标占 13.6%</strong>（PE 146.6），打破「纯 ETF」定位；③ <strong>富途 7339 仍留 GDXU 33 股</strong>（$1,893、100% 保证金、占该户 MMR 19.5%、零缓冲贡献），清掉可释放 $1,893 → 缓冲从 20.4% 升至 34.6%；④ <strong>富途 6008 重新背上 $597 小额融资</strong>（11/23 曾是零负债）；⑤ <strong>IB 大号融资仍 $12,500，杠杆 1.63x</strong>，缓冲 35.2%（距强平 48.5%），是六户中唯一还有实质杠杆的账户。</p>
+<hr />
+<h2 id="sec-七、下周关注清单"><span class="sec-emoji">🎯</span>七、下周关注清单</h2>
+<ol>
+<li><strong>11-30 起的 GTC / re:Invent 与 12-02 瑞银会议</strong>——本期所有上修都建立在「2027 订单」上，能否把「订单」变成「提货」的第一个验证窗口；重点看 1.6T 配比与 Rubin Ultra 的 HBM 配置（192GB 是否回补）。</li>
+<li><strong>12-04 SK 海力士债转股完成 + 台积电菲尼克斯动工 + 恒生科技指数调整（12-04 收市后实施、12-07 生效）</strong>——旭创纳入带来的被动买盘窗口集中在这三天，属「预期交易」而非「资金交易」；同时关注建滔/长飞的同类被动资金变化。</li>
+<li><strong>12-09 起美光 351.6 亿美元回购可执行 + 12-17 美光 FY1Q 财报</strong>——这是「存储三曲线」第一次在财报层面被检验：看 HBM 收入占比、看 NAND 是否已确认降价、看 2027 年 LTA 覆盖率的更新。</li>
+<li><strong>12 月电子布 / CCL 报价函执行率</strong>——7628 能否站稳 15 元/米、生益 M9 的 41.6% 毛利率能否在 2027Q1 守住，是「材料端定价权」逻辑的证伪线。</li>
+<li><strong>12-10 FOMC + 美国 10Y（本周 4.94%）</strong>——「利率上行 + 科技股大涨」的组合不可持续；若 10Y 破 5%，本周的估值修复会被重新计价。</li>
+<li><strong>A股成交量能否守住 1.5 万亿</strong>——11-27 的 2.00 万亿是 +51% 的脉冲，若 3-5 个交易日内回落到 1.3 万亿以下，说明是空头回补而非增量资金，跟踪池（旭创/天孚/生益/长川/巨石）的涨停板会以「高位放量滞涨」收场。</li>
+<li><strong>组合风控（与行情无关，最高优先级）</strong>：① 清掉富途 7339 剩余 GDXU 33 股；② 金斯瑞 51.1% 的集中度是否分批降；③ IB 大号 $12,500 融资是否借反弹继续归还（缓冲 35.2% → 目标是 50% 以上）。</li>
+</ol>
+<hr />
+<h2 id="sec-八、附录：本周重点文档清"><span class="sec-emoji">📎</span>八、附录：本周重点文档清单</h2>
+<blockquote>
+<p><strong>统计口径</strong>：ima 共享库现存 11-27（54 份 / PDF 20）、11-28（42 份 / PDF 14）、11-29（24 份 / PDF 8），合计 <strong>120 份（PDF 42 / 数据图 78）</strong>；<strong>11-23 至 11-26 四个日期文件夹已被知识库清理</strong>，该四日内容由本地 404K 半导体日报（11-23 ~ 11-26 四期）与盘后全景（11-23 ~ 11-27 五期）补全。下表按「类型 + 权重」列出核心 29 份。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>文档标题</th>
+<th>日期</th>
+<th>类型</th>
+<th>一句话摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>404K Semi-Ai 存储周报 供需分化加深：DRAM 长协托底，NAND 降价与企业 SSD 扩容并行</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>三条定价曲线分离，DRAM 靠 LTA 托底、NAND 靠 eSSD 扩量但价格转跌</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TF_需求能见度有限_供应链更趋谨慎_2028 年 DRAM 合约价下跌风险上升</td>
+<td>11-27</td>
+<td>外资/第三方（集邦）</td>
+<td>4Q26 +10~15%、1Q27 +3~8%，2028Q1 转跌；供应链态度转谨慎</td>
+</tr>
+<tr>
+<td>3</td>
+<td>野村：2027 年 AI 服务器收入增 143%，CoWoS 增速 2028 年降至 30%，SpaceX 成最大变量</td>
+<td>11-27</td>
+<td>外资投行（野村）</td>
+<td>收入上调 32% 至 8,861 亿但出货仅 +5%；五大风险（含 SpaceX 占 28%）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>404K Semi-Ai AI 产业链周报 交付开始分化：服务器订单创新高，融资与接电决定兑现速度</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>订单创新高但「交付/接电/融资」成为兑现瓶颈</td>
+</tr>
+<tr>
+<td>5</td>
+<td>404K Semi-Ai M7 与 CSP 周报 回报开始分化：云需求延续扩张，租赁成本与融资约束压低盈利预期</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>云需求扩张与盈利预期下修并存，租赁成本上行是主因</td>
+</tr>
+<tr>
+<td>6</td>
+<td>404K Semi-Ai 半导体设备周报 设备增长分化：光刻工序增加支撑需求，交付与出口规则待验证</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>光刻层数（GPU 4nm→3nm，EUV 层 +30%）支撑设备需求</td>
+</tr>
+<tr>
+<td>7</td>
+<td>404K Semi-Ai AI 模型动态周报 能力与回报分化：模型任务成本下降，实验室回报取决于付费用量</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>Token 单价 -39%/月，用量 +79% 但支出仅 +8%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>高盛测算美国数据中心 2028 年新增 52GW：单体功率升至 49MW</td>
+<td>11-27</td>
+<td>外资投行（高盛）</td>
+<td>2026 年 18GW→2028 年 52GW；2028Q3 后有实质工程进展的不足 50%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>摩根士丹利感恩节回顾 2026 年市场波折，展望 2027 年</td>
+<td>11-27</td>
+<td>外资投行（大摩）</td>
+<td>2026 全年复盘 + 2027 展望，强调估值压缩而非盈利下修</td>
+</tr>
+<tr>
+<td>10</td>
+<td>20261127_同等算力_5 倍 token 产出</td>
+<td>11-27</td>
+<td>第三方深度</td>
+<td>同等算力下 token 产出的代际跃升，推理经济性核心变量</td>
+</tr>
+<tr>
+<td>11</td>
+<td>404K 叙事科技晚报 2026-11-27 — 英伟达明年机架出货预期上调</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>野村把 2027 年 NVL72 从 6.6 万上调至 7.5 万台，部分交付跨年</td>
+</tr>
+<tr>
+<td>12</td>
+<td>404K 科技晚报 2026-11-27 英伟达机架出货预期上调</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>同上（另一口径版本），含季度节奏 1.4/1.8/2.0 万柜</td>
+</tr>
+<tr>
+<td>13</td>
+<td>404K 宏观早报 2026-11-27 — AI 债务对冲升温、信用压力分化</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>CDS 三层全线走阔，AI 债务对冲需求升温</td>
+</tr>
+<tr>
+<td>14</td>
+<td>404K 科技早报 2026-11-27 亚马逊拟购优化技术：Lucy2 在 Trainium3 上算力利用率超 80%</td>
+<td>11-27</td>
+<td>404K 自主</td>
+<td>亚马逊约 75 亿美元洽购 Decart，买「推理效率」而非前沿模型</td>
+</tr>
+<tr>
+<td>15</td>
+<td>信息汇总早报 PDF-20261127-0500 / 晚报 1830</td>
+<td>11-27</td>
+<td>资讯汇总</td>
+<td>当日产业链与行情条目汇总</td>
+</tr>
+<tr>
+<td>16</td>
+<td>404K 叙事科技早报 2026-11-28 — SK 海力士加倍回购申报</td>
+<td>11-28</td>
+<td>404K 自主</td>
+<td>回购申报 35 万→70 万股/日；2026 年返还约 100 万亿韩元</td>
+</tr>
+<tr>
+<td>17</td>
+<td>404K 叙事科技晚报 2026-11-28 — 谷歌探索绕过博通直采 HBM</td>
+<td>11-28</td>
+<td>404K 自主</td>
+<td>省 15-20% 中间加价；TPU v8t 联发科 8,434 vs 博通 16,996 美元</td>
+</tr>
+<tr>
+<td>18</td>
+<td>404K 科技晚报 2026-11-28 美光反弹 7.60%：DRAM 供给趋紧，AI 服务器涨价挤压消费电子</td>
+<td>11-28</td>
+<td>404K 自主</td>
+<td>美光 +7.60%、闪迪 +15.96%；消费电子被涨价挤压</td>
+</tr>
+<tr>
+<td>19</td>
+<td>404K 科技早报 2026-11-28 亚马逊涨 3.96%：Trainium3 测算成本约为 GB300 的 30%</td>
+<td>11-28</td>
+<td>404K 自主</td>
+<td>Trainium3 带宽 4.9 vs GB300 8.0 TB/s，TCO 30%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>AWS 发起挑战：Trainium3 推理性能与微架构详解</td>
+<td>11-28</td>
+<td>第三方深度（SemiAnalysis）</td>
+<td>Trainium3+vLLM 利润率 73.5% vs GB300+SGLang 53%</td>
+</tr>
+<tr>
+<td>21</td>
+<td>亚太股票策略：亚太 AI：市场抛售背景下投资者关心的十大问题</td>
+<td>11-28</td>
+<td>外资投行（美银）</td>
+<td><strong>估值事件非盈利事件</strong>：半导体 12M PE 30x→24x→12x；光模块 PE -73~80%、PCB/CCL -68%</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Situational Awareness LP 2026 Q3 第 5 封致合伙人信</td>
+<td>11-28</td>
+<td>基金信函</td>
+<td>Anthropic ARR 从 10 亿（2025 初）到 810 亿美元（2026/10）；2027 三情景 4,200/7,800/12,000 亿</td>
+</tr>
+<tr>
+<td>23</td>
+<td>404K 宏观晚报 2026-11-28 — 增长预测上修、供给通胀占优</td>
+<td>11-28</td>
+<td>404K 自主</td>
+<td>Q4 GDP nowcast 2.0→2.7%；NDX 期货 6 周减仓 17%</td>
+</tr>
+<tr>
+<td>24</td>
+<td>数据图 — 261127/261128/261129 存储价格涨跌幅</td>
+<td>11-27~29</td>
+<td>数据图</td>
+<td>DDR5 RDIMM 20 日 -13.9%、512Gb TLC 30 日 -23.4%</td>
+</tr>
+<tr>
+<td>25</td>
+<td>数据图 — LLM Token 支出 · GPU 租赁价格 261127/261128/261129</td>
+<td>11-27~29</td>
+<td>数据图</td>
+<td>Token 0.6042（30 日 -34.5%）；B300 合约 7.84（30 日 +3.7%）</td>
+</tr>
+<tr>
+<td>26</td>
+<td>数据图 — Nebius GPU 现货价格 261127/261128/261129</td>
+<td>11-27~29</td>
+<td>数据图</td>
+<td>B300 现货 2.80-4.40（7 日 -64.8%~-80.8%）</td>
+</tr>
+<tr>
+<td>27</td>
+<td>数据图 — 美股个股成交额前十与涨跌幅榜</td>
+<td>11-27~29</td>
+<td>数据图</td>
+<td>NVDA 262.1 亿、MU 169.6 亿；涨幅 SNDK +15.96%、COHR +14.10%</td>
+</tr>
+<tr>
+<td>28</td>
+<td>数据图 — 三星电子与 SK 海力士每日回购</td>
+<td>11-27</td>
+<td>数据图</td>
+<td>海力士回购申报翻倍，是本周最强的基本面托底信号</td>
+</tr>
+<tr>
+<td>29</td>
+<td>数据图 — OpenRouter 文本模型排名 / Vercel AI Gateway 排名</td>
+<td>11-27~29</td>
+<td>数据图</td>
+<td>交叉校验 Token 单价与推理用量（结论：单价 30 日 -34.5%）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<blockquote>
+<p><strong>方法与口径说明</strong></p>
+<ol>
+<li><strong>文档统计</strong>：以 ima 共享库 <code>404k-0728</code> 现存文件夹为准。11-23 至 11-26 文件夹在本次拉取时已不存在（库内 content_count=120，与三天空文件夹合计一致），该四日内容由本地日报与盘后全景补全，<strong>已在正文逐处标注来源</strong>。</li>
+<li><strong>行情</strong>：A股/港股为 11-27 收盘（11-28、11-29 休市），美股 11-27 为<strong>半日市</strong>（09:30–13:00 ET），成交额偏低，「放量」判断需在下周恢复正常交易后复核。周涨跌基准统一取 <strong>11-20 收盘</strong>。</li>
+<li><strong>组合口径</strong>：按 <strong>11/27 收盘股数 × 11-20→11-27 价格</strong>静态测算，因此对周内发生减仓的账户（IB 大号 11 笔、IB 小号 4 笔、富途两户 GDXU/TQQQ 换仓）<strong>只反映「若持股不动」的市值变化</strong>；净值口径另列（美股四户 11/20 $43,573 → 11/27 $50,136）。</li>
+<li><strong>现货 vs 合约</strong>：GPU 现货指 Nebius 可抢占实例，合约指多年锁定价格；存储现货与合约分列，不混用。<strong>任何跨口径相减相除都会得出错误结论。</strong></li>
+<li><strong>本报告仅为公开信息与研报的客观整理，不含任何买卖建议。</strong> 所有第三方测算（伯恩斯坦 TPU 成本、Counterpoint 加价比例、SemiAnalysis TCO、基金信函情景、JPM 融资缺口）均保留原文限定，不代表已实现结果。</li>
+</ol>
+</blockquote>
+  </article>
+
+  <div class="toolbar" style="margin-top:18px;justify-content:center;animation:none;opacity:1">
+    <a class="back-link" href="../index.html">← 返回列表</a>
+  </div>
+
+  <footer class="footer">
+    <p><span class="hl">🦅 华尔街之鹰</span> · 由 <span class="lotus">🪷 小荷</span> 自动整理</p>
+    <p>数据来源：404K Semi-AI 知识库（海外投行研报 / 404K自主报告 / 资讯汇总）· 持仓数据以 PORTFOLIO.md 为准</p>
+    <p class="warn">⚠️ 本报告仅供信息参考，不构成任何投资建议。市场有风险，投资需谨慎。</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // 阅读进度条
+  var bar = document.getElementById('progressBar');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  // 表格横向滚动（兜底，若渲染时未包裹）
+  document.querySelectorAll('.content table').forEach(function(t){
+    if (!t.parentNode.classList.contains('table-wrap')) {
+      var w = document.createElement('div');
+      w.className = 'table-wrap';
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
