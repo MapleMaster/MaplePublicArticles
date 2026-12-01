@@ -1,0 +1,1245 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日盘后全景 | 2026-12-01</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="华尔街之鹰">
+<meta property="og:title" content="每日盘后全景 | 2026-12-01">
+<meta property="og:description" content="每日盘后全景 2026-12-01 - A股板块雷达 × 宏观市场简报 合并全景：大盘多空、板块四档分类、宏观归因、持仓映射与纪律检查">
+<meta property="og:image" content="https://reports.xiaoyiyi.wang/assets/og-share.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:url" content="https://reports.xiaoyiyi.wang/panorama/data/report_2026-12-01.html">
+<meta itemprop="name" content="每日盘后全景 | 2026-12-01">
+<meta itemprop="description" content="每日盘后全景 2026-12-01 - A股板块雷达 × 宏观市场简报 合并全景：大盘多空、板块四档分类、宏观归因、持仓映射与纪律检查">
+<meta itemprop="image" content="https://reports.xiaoyiyi.wang/assets/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#030712;--card-bg:rgba(15,23,42,.72);--card-solid:#0d1117;
+  --blue:#60a5fa;--cyan:#22d3ee;--purple:#a78bfa;--gold:#fbbf24;
+  --green:#34d399;--red:#f87171;--pink:#f472b6;--yellow:#facc15;--gray:#64748b;
+  --text:#f1f5f9;--text-dim:#64748b;--text-mid:#94a3b8;
+  --border:rgba(148,163,184,.1);--border-hi:rgba(148,163,184,.22);
+  --ease-out-quint:cubic-bezier(.23,1,.32,1);
+  --up:#f87171;--down:#4ade80;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','SF Pro Display','Microsoft YaHei',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  line-height:1.75;font-size:15px;
+}
+/* 背景光晕 */
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% -5%,rgba(96,165,250,.09),transparent 55%),
+    radial-gradient(ellipse at 85% 15%,rgba(167,139,250,.07),transparent 50%),
+    radial-gradient(ellipse at 50% 110%,rgba(52,211,153,.05),transparent 55%);
+}
+/* 扫描线 */
+.scan{
+  position:fixed;left:0;width:100%;height:1px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(34,211,238,.35),transparent);
+  animation:scanDown 8s linear infinite;
+}
+@keyframes scanDown{0%{top:-1px;opacity:0}3%{opacity:1}97%{opacity:1}100%{top:100%;opacity:0}}
+/* 阅读进度条 */
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--gold));
+  box-shadow:0 0 8px rgba(34,211,238,.5);
+}
+/* 页面容器 */
+.page{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:26px 18px 60px}
+/* Hero */
+.hero{text-align:center;padding:8px 0 20px;animation:enterUp .7s var(--ease-out-quint) .05s both}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:100px;
+  background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.18);
+  font-size:.62em;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;
+}
+.hero-badge .blink{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.hero h1{
+  font-size:clamp(1.45em,5.5vw,2em);font-weight:800;line-height:1.2;
+  letter-spacing:-.03em;margin:12px 0 6px;color:#f0f6fc;
+  text-shadow:0 0 30px rgba(96,165,250,.4);
+}
+.hero .hero-line{width:130px;height:3px;margin:10px auto 0;border-radius:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple),var(--pink));}
+.hero .sub{font-size:.8em;color:var(--text-dim);letter-spacing:.08em;margin-bottom:12px}
+.hero .meta-line{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero .chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;
+  background:var(--card-bg);border:1px solid var(--border);color:var(--text-mid);
+  font-size:.72em;font-weight:600;
+}
+.hero .chip.hl{border-color:rgba(240,185,11,.35);color:var(--gold);background:rgba(240,185,11,.07)}
+@keyframes enterUp{from{transform:translateY(16px)}to{transform:translateY(0)}}
+/* TOC */
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 20px;
+  animation:enterUp .5s var(--ease-out-quint) .3s both;
+}
+.toc a{
+  color:var(--blue);background:var(--card-bg);border:1px solid var(--border);
+  padding:5px 14px;border-radius:100px;font-size:.8em;text-decoration:none;
+  transition:all .2s ease;
+}
+.toc a:hover{border-color:var(--blue);background:rgba(96,165,250,.1);color:#93c5fd}
+/* 工具栏（返回 + 前后篇） */
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:18px;flex-wrap:wrap;
+  animation:enterUp .5s var(--ease-out-quint) .35s both;
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:4px;font-size:.78em;color:var(--text-dim);
+  text-decoration:none;padding:7px 14px;border-radius:10px;
+  background:var(--card-bg);border:1px solid var(--border);transition:all .2s;
+}
+.back-link:hover{color:var(--cyan);border-color:rgba(34,211,238,.4)}
+.nav-arrows{display:flex;gap:8px}
+.nav-arrow{
+  font-size:.74em;color:var(--text-mid);text-decoration:none;padding:7px 12px;
+  border-radius:10px;background:var(--card-bg);border:1px solid var(--border);
+  transition:all .2s;
+}
+.nav-arrow:hover{color:var(--blue);border-color:var(--blue)}
+.nav-arrow.disabled{color:var(--text-dim);opacity:.45;cursor:default}
+/* 正文卡片 */
+.content{
+  background:var(--card-bg);border:1px solid var(--border);border-radius:18px;
+  padding:26px 28px 30px;
+  animation:enterUp .55s var(--ease-out-quint) .42s both;
+}
+/* markdown 内容样式 */
+.md{font-size:.95em;line-height:1.85;word-break:break-word;-webkit-text-size-adjust:100%}
+/* ── h2 大标题：金色渐变标题条 ── */
+.md h2{
+  margin:44px 0 20px;padding:13px 20px;font-size:1.16em;font-weight:800;
+  color:var(--gold);letter-spacing:.04em;
+  background:linear-gradient(100deg,rgba(251,191,36,.16),rgba(251,191,36,.05) 55%,rgba(251,191,36,0));
+  border:1px solid rgba(251,191,36,.22);border-left:5px solid var(--gold);
+  border-radius:14px;box-shadow:0 3px 22px rgba(251,191,36,.07);
+  display:flex;align-items:center;gap:10px;position:relative;
+}
+.md h2::after{
+  content:'';position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:64px;height:2px;border-radius:2px;opacity:.7;
+  background:linear-gradient(90deg,transparent,rgba(251,191,36,.55));
+}
+.md h2 .sec-emoji{font-size:1.05em;filter:drop-shadow(0 0 6px rgba(251,191,36,.5))}
+/* ── h3 小标题：青色胶囊标签 ── */
+.md h3{
+  margin:32px 0 12px;padding:6px 16px;font-size:1.04em;font-weight:800;
+  color:#67e8f9;letter-spacing:.03em;display:inline-block;
+  background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(34,211,238,.04));
+  border:1px solid rgba(34,211,238,.28);border-radius:9px;
+  box-shadow:inset 0 0 14px rgba(34,211,238,.05);
+}
+/* ── h4 小标题：紫色圆点 ── */
+.md h4{margin:22px 0 8px;font-size:.97em;font-weight:800;color:#c4b5fd;
+  display:flex;align-items:center;gap:8px;letter-spacing:.02em}
+.md h4::before{content:'';width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 0 8px rgba(167,139,250,.7)}
+.md p{margin:12px 0;color:var(--text-mid)}
+.md strong{color:var(--text);font-weight:700}
+.md em{color:var(--pink);font-style:normal}
+.md a{color:var(--blue);text-decoration:none;border-bottom:1px dashed rgba(96,165,250,.4)}
+.md a:hover{border-bottom-style:solid}
+.md ul,.md ol{margin:10px 0;padding-left:24px}
+.md li{margin:6px 0;color:var(--text-mid);line-height:1.8}
+.md ul>li{list-style:'›  '}
+.md ul>li::marker{color:var(--cyan)}
+.md ul ul>li{list-style:'·  ';font-size:.95em}
+.md ul ul>li::marker{color:var(--text-dim)}
+.md ol>li::marker{color:var(--gold);font-weight:700}
+.md li>strong{color:var(--text)}
+.md blockquote{
+  margin:16px 0;padding:13px 18px;border-left:3px solid var(--gold);
+  background:rgba(251,191,36,.05);border-radius:0 12px 12px 0;
+  font-size:.93em;color:var(--text-mid);
+}
+.md blockquote strong{color:var(--gold)}
+.md hr{border:none;height:1px;margin:28px 0;
+  background:linear-gradient(90deg,transparent,var(--border-hi),transparent)}
+.md code{
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.86em;
+  padding:2px 7px;border-radius:6px;background:rgba(96,165,250,.08);color:var(--blue);
+}
+.md pre{
+  background:var(--card-solid);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0;
+}
+.md pre code{background:none;padding:0;color:var(--text)}
+.table-wrap{overflow-x:auto;margin:18px 0;border-radius:14px;-webkit-overflow-scrolling:touch;
+  box-shadow:0 3px 20px rgba(0,0,0,.22)}
+.md table{
+  width:100%;border-collapse:separate;border-spacing:0;font-size:.86em;
+  border:1px solid var(--border-hi);border-radius:14px;overflow:hidden;
+}
+.md thead{position:relative}
+.md th{
+  background:linear-gradient(135deg,rgba(30,64,175,.55),rgba(8,74,103,.55));
+  color:#bae6fd;font-weight:800;padding:12px 15px;text-align:left;
+  white-space:nowrap;border-bottom:2px solid rgba(34,211,238,.28);
+  letter-spacing:.03em;font-size:.95em;
+}
+.md td{padding:10px 15px;border-top:1px solid var(--border);color:var(--text-mid);
+  vertical-align:top;line-height:1.72}
+.md tr:nth-child(even) td{background:rgba(148,163,184,.05)}
+.md tr:hover td{background:rgba(96,165,250,.07)}
+.md tbody tr:first-child td{border-top:none}
+.md td:first-child{color:#e2e8f0;font-weight:700}
+/* ── 信号卡片（核心信号章节） ── */
+.signal-card{
+  margin:20px 0;padding:18px 22px 8px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(96,165,250,.07),rgba(15,23,42,.3));
+  border:1px solid var(--border-hi);border-left:4px solid var(--blue);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.signal-card:hover{border-left-color:var(--cyan);border-color:rgba(96,165,250,.4);
+  box-shadow:0 4px 24px rgba(96,165,250,.08)}
+.signal-card .sc-title{
+  font-size:1.03em;font-weight:800;color:#e0f2fe;line-height:1.6;
+  padding-bottom:10px;margin-bottom:6px;border-bottom:1px dashed var(--border-hi);
+  display:block;
+}
+.signal-card .sc-title .num{
+  color:var(--gold);font-weight:900;margin-right:8px;font-size:1.05em;
+  text-shadow:0 0 10px rgba(251,191,36,.4);
+}
+.signal-card ul{margin:6px 0 10px !important;padding-left:0 !important;list-style:none !important}
+.signal-card li{
+  position:relative;padding:5px 0 5px 20px;margin:3px 0 !important;
+  color:var(--text-mid);line-height:1.78;
+}
+.signal-card li::before{
+  content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  box-shadow:0 0 6px rgba(34,211,238,.5);
+}
+.signal-card li .lbl{
+  color:var(--cyan);font-weight:800;font-size:.93em;margin-right:2px;
+  text-shadow:0 0 8px rgba(34,211,238,.25);
+}
+/* Footer */
+.footer{
+  text-align:center;margin-top:26px;padding-top:18px;
+  border-top:1px solid var(--border);font-size:.7em;color:var(--text-dim);
+  line-height:2;animation:enterUp .5s var(--ease-out-quint) .6s both;
+}
+.footer .hl{color:var(--gold)}
+.footer .lotus{color:var(--pink)}
+.footer .warn{color:var(--text-dim)}
+/* 移动端 */
+@media (max-width:600px){
+  .page{padding:18px 12px 44px}
+  .content{padding:18px 16px 22px;border-radius:14px}
+  .md{font-size:.9em}
+  .md h2{font-size:1em;margin:32px 0 14px;padding:11px 14px}
+  .md h2::after{display:none}
+  .md h3{font-size:.98em;padding:5px 12px}
+  .md table{font-size:.78em}
+  .md th,.md td{padding:8px 10px}
+  .signal-card{padding:14px 16px 6px}
+  .signal-card .sc-title{font-size:.98em}
+  .toc a{padding:4px 10px;font-size:.74em}
+  .toolbar{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .scan,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="scan"></div>
+<div class="progress" id="progressBar"></div>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-badge"><span class="blink"></span><span>DAILY PANORAMA · 盘后全景</span></div>
+    <h1><span class="g">每日盘后全景</span></h1>
+    <div class="sub">生成时间：2026-12-01 19:45 | 数据截至：A股/港股 12-01 收盘、美股 11-30 收盘 | 主要来源：westock-data（涨跌分布/均线）、腾讯财经（板块资金/行情/商品）、东方财富（涨跌停池）、新华财经/证券时报/界面/金融界（宏观与政策）</div>
+    <div class="hero-line"></div>
+    <div class="meta-line">
+      <span class="chip hl">📅 2026-12-01 · 周二</span>
+    </div>
+  </header>
+
+  <nav class="toc"><a href="#sec-一、大盘状态与板块雷达">📡一、大盘状态与板块雷达</a><a href="#sec-二、宏观与全球市场">📌二、宏观与全球市场</a><a href="#sec-三、持仓映射">📌三、持仓映射</a><a href="#sec-🚦纪律检查·2026-1">📌🚦 纪律检查 · 2026-12-01</a><a href="#sec-五、数据速览">📊五、数据速览</a><a href="#sec-六、附录：信息来源">📎六、附录：信息来源</a></nav>
+
+  <div class="toolbar">
+    <a class="back-link" href="../index.html">← 返回列表</a>
+    <div class="nav-arrows"><a class="nav-arrow" href="report_2026-11-30.html">← 2026-11-30</a><span class="nav-arrow disabled">无更新 →</span></div>
+  </div>
+
+  <article class="content">
+    <blockquote>
+<p>生成时间：2026-12-01 19:45 | 数据截至：A股/港股 12-01 收盘、美股 11-30 收盘 | 主要来源：westock-data（涨跌分布/均线）、腾讯财经（板块资金/行情/商品）、东方财富（涨跌停池）、新华财经/证券时报/界面/金融界（宏观与政策）</p>
+</blockquote>
+<hr />
+<h2 id="sec-一、大盘状态与板块雷达"><span class="sec-emoji">📡</span>一、大盘状态与板块雷达</h2>
+<h3>大盘状态（结论先行）</h3>
+<p><strong>不是「反弹结束」，是「两日脉冲后的高低切换 + 缩量消化」——但宽度崩塌（三周期全正概念由 110 个降到 12 个）是今天最硬的恶化信号，比指数跌幅重要十倍。</strong></p>
+<p>上证 <strong>3,653.22（🟢-0.58%）</strong>、创业板 <strong>2,469.09（🟢-2.88%）</strong>、科创50 <strong>1,371.68（🟢-3.54%）</strong>；上涨 <strong>1,533 只 / 下跌 3,904 只 = 27.47%</strong>（前一日 87.6%）；沪深京成交 <strong>1.90 万亿</strong>，<strong>缩量 4,242 亿（-18.3%）</strong>。</p>
+<p>今天定性为「切换日」而不是「转向日」，有三组硬证据：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>判据</th>
+<th>若为「反弹结束」应该看到</th>
+<th>今日实际</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>量能</td>
+<td>放量下跌（恐慌出货）</td>
+<td><strong>缩量 4,242 亿至 1.90 万亿</strong>，为近 10 日均值的 1.17 倍</td>
+<td>卖压来自获利兑现，非恐慌</td>
+</tr>
+<tr>
+<td>均线</td>
+<td>跌穿 MA10/MA20</td>
+<td><strong>8/8/8 全部站上三条均线</strong>（上证距 MA20 仍 +1.22%）</td>
+<td>趋势结构未破</td>
+</tr>
+<tr>
+<td>跌停</td>
+<td>跌停骤增、跌超 5% 破 300 家</td>
+<td>跌停 <strong>16 家</strong>（昨 0 家）、跌超 5% <strong>354 家</strong></td>
+<td>情绪从亢奋回落到中性，未到冰点</td>
+</tr>
+<tr>
+<td>主线资金</td>
+<td>半导体 20 日转负</td>
+<td>半导体 20 日 <strong>+269.35 亿</strong>、5 日 +105.65 亿，<strong>仍为正</strong></td>
+<td>主线资金未撤，只是当日兑现</td>
+</tr>
+<tr>
+<td>宽度</td>
+<td>—</td>
+<td><strong>三周期全正且今日上涨：行业 2 个、概念 12 个</strong>（11-30 为 17 个 / 110 个）</td>
+<td>⚠️ <strong>唯一实质性恶化</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>今日最该记住的一句话</strong>：钱没有离场，但<strong>买盘的量级垮了</strong>。流出端前五大科技行业（半导体 -101.5、通信设备 -75.7、IT服务 -37.7、消费电子 -29.2、元件 -23.5）合计约 <strong>-267 亿</strong>；流入端前五名（小金属 +12.9、地产开发 +5.8、金属新材料 +5.0、生物制品 +3.7、其他电子 +2.9）合计仅 <strong>+30 亿</strong>。<strong>卖 267 亿、买 30 亿，差额只能靠降价成交</strong>——这正是「指数只跌 0.58%、却有 3,904 只股票下跌」的算术原因。</p>
+</blockquote>
+<h3>指数与均线</h3>
+<p><strong>站上 MA5 / MA10 / MA20：8 / 8 / 8</strong>——与前一日完全一致，<strong>8 个宽基指数无一个跌破任何一条均线</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指数</th>
+<th>收盘</th>
+<th>涨跌</th>
+<th>MA5</th>
+<th>MA10</th>
+<th>MA20</th>
+<th>距 MA20</th>
+<th>关键点位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上证综指</td>
+<td><strong>3,653.22</strong></td>
+<td>🟢<strong>-0.58%</strong></td>
+<td>3,577.51</td>
+<td>3,567.41</td>
+<td><strong>3,609.09</strong></td>
+<td><strong>+1.22%</strong></td>
+<td>开 3,644.20（低开 -0.82%）→ 高 3,667.18（差昨收 13 点）→ 低 3,640.41；<strong>全天未能翻红</strong></td>
+</tr>
+<tr>
+<td>深证成指</td>
+<td><strong>11,001.46</strong></td>
+<td>🟢<strong>-1.37%</strong></td>
+<td>10,627.92</td>
+<td>10,551.66</td>
+<td>10,838.60</td>
+<td>+1.50%</td>
+<td>低 10,949.83 未破 MA20</td>
+</tr>
+<tr>
+<td>创业板指</td>
+<td><strong>2,469.09</strong></td>
+<td>🟢<strong>-2.88%</strong></td>
+<td>2,365.73</td>
+<td>2,320.49</td>
+<td>2,392.72</td>
+<td>+3.19%</td>
+<td>高 2,528.00 → 低 2,459.68，自 11-30 高点 2,556.16 回落 <strong>-3.4%</strong></td>
+</tr>
+<tr>
+<td>科创50</td>
+<td><strong>1,371.68</strong></td>
+<td>🟢<strong>-3.54%</strong></td>
+<td>1,299.21</td>
+<td>1,272.39</td>
+<td>1,268.80</td>
+<td><strong>+8.11%</strong></td>
+<td>距 MA20 由昨日 <strong>+13.06% → +8.11%</strong>，超买一次性消化 5pt</td>
+</tr>
+<tr>
+<td>沪深300</td>
+<td>4,082.27</td>
+<td>🟢-0.78%</td>
+<td>4,011.69</td>
+<td>3,990.37</td>
+<td>4,019.01</td>
+<td>+1.57%</td>
+<td>仍守 4,000</td>
+</tr>
+<tr>
+<td>上证50</td>
+<td>2,841.74</td>
+<td>🟢<strong>-0.32%</strong></td>
+<td>2,806.58</td>
+<td>2,789.34</td>
+<td>2,785.51</td>
+<td>+2.02%</td>
+<td><strong>最抗跌</strong>，银行止跌转红支撑</td>
+</tr>
+<tr>
+<td>中证500</td>
+<td>6,496.36</td>
+<td>🟢-1.16%</td>
+<td>6,227.29</td>
+<td>6,191.82</td>
+<td>6,373.68</td>
+<td>+1.92%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>中证1000</td>
+<td>6,195.44</td>
+<td>🟢-1.11%</td>
+<td>5,903.35</td>
+<td>5,876.84</td>
+<td>6,166.82</td>
+<td><strong>+0.46%</strong></td>
+<td>最贴近 MA20，缓冲最薄</td>
+</tr>
+<tr>
+<td>北证50</td>
+<td>—</td>
+<td>🟢<strong>-4.07%</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>弹性最大、跌幅最深（东方财富口径）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>结构读数</strong>：跌跌幅排序 = 北证50 -4.07% &gt; 科创50 -3.54% &gt; 创业板 -2.88% &gt; 深成 -1.37% &gt; 中证500 -1.16% ≈ 中证1000 -1.11% &gt; 沪深300 -0.78% &gt; 上证 -0.58% &gt; 上证50 -0.32%。<strong>与昨日的涨幅排序几乎完全镜像</strong>——昨天涨得最多的今天跌得最多，是纯粹的「浮盈兑现」而非「逻辑破坏」。</p>
+<p><strong>位置差收敛</strong>：昨日科创50 距 MA20 +13.06%、上证 +1.88%，相差 11.2pt；今日 +8.11% vs +1.22%，相差 <strong>6.9pt</strong>。<strong>这是今天为数不多的正面信号</strong>——弹性资产主动回落，比指数横盘、个股阴跌更健康。但中证1000 距 MA20 仅 <strong>+0.46%</strong>，是小微盘最脆弱的一环，若明日再跌 1% 即破位。</p>
+</blockquote>
+<h3>个股覆盖面</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th><strong>12-01</strong></th>
+<th>11-30</th>
+<th>11-27</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上涨 / 下跌 / 平（沪+深）</td>
+<td><strong>1,533 / 3,904 / 144</strong></td>
+<td>4,643 / 547 / 108</td>
+<td>5,381 / 181 / 18</td>
+</tr>
+<tr>
+<td>上涨占比</td>
+<td><strong>27.47%</strong></td>
+<td>87.6%</td>
+<td>96.43%</td>
+</tr>
+<tr>
+<td>涨停 / 跌停（东财池）</td>
+<td><strong>65 / 16</strong></td>
+<td>226 / 0</td>
+<td>426 / 0</td>
+</tr>
+<tr>
+<td>涨停 / 跌停（博时口径）</td>
+<td>71 / 18</td>
+<td>236 / 0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>涨超 5% / 跌超 5%</td>
+<td><strong>186 / 354</strong></td>
+<td>1,553 / 4</td>
+<td>3,880 / 12</td>
+</tr>
+<tr>
+<td>沪深京成交额</td>
+<td><strong>1.90 万亿</strong></td>
+<td>2.35 万亿</td>
+<td>2.00 万亿</td>
+</tr>
+<tr>
+<td>环比</td>
+<td><strong>-4,242 亿（-18.3%）</strong></td>
+<td>+3,298 亿（+16.4%）</td>
+<td>+6,824 亿（+51.8%）</td>
+</tr>
+<tr>
+<td>创 5 日新高 / 新低</td>
+<td>2,959 / 74</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>「涨超 5%」从 1,553 家骤降到 186 家（-88%）</strong>，这是比上涨占比更锐利的一组数——说明昨日的普涨是由极少数暴涨股拉动的结构性行情，<strong>一旦这批股票（两日涨超 20% 的约 350 只）停止上涨，赚钱效应立刻消失</strong>。</p>
+<p><strong>跌停 16 家、跌超 5% 354 家</strong>，处在「有痛感但未恐慌」的区间（对照 11-25 恐慌日：跌停 43 家、跌超 5% 1,582 家）。<strong>高位人气股是杀跌重灾区</strong>：九阳股份一字跌停，克来机电 -9.99%、真视通 -9.98%、中京电子 -9.35%（前几日连板股），早盘杀跌个股比例从前两日的 1 成骤增至 7 成。</p>
+</blockquote>
+<h3>资金面</h3>
+<p><strong>行业口径合计 -546.33 亿（124 个行业，36 个净流入）</strong>，前一日为 <strong>+467.72 亿</strong>——<strong>单日反转 1,014 亿</strong>。</p>
+<ul>
+<li><strong>流出重灾区（亿元）</strong>：半导体 <strong>-101.54</strong>（宽度 <strong>20/183 = 10.9%</strong>）｜通信设备 <strong>-75.68</strong>（14/86）｜IT服务 -37.73｜消费电子 -29.22｜元件 -23.45｜通用设备 -22.33｜汽车零部件 -18.90｜自动化设备 -18.46｜光学光电子 -16.93｜软件开发 -16.11｜计算机设备 -13.29｜证券 -12.41</li>
+<li><strong>流入主线（亿元）</strong>：小金属 <strong>+12.90</strong>｜房地产开发 +5.82｜金属新材料 +4.99｜生物制品 +3.72（<strong>价跌钱进</strong>）｜其他电子 +2.87｜电池 +2.67｜调味发酵品 +2.54｜煤炭开采 +2.16｜照明设备 +2.14｜环境治理 +2.13</li>
+<li><strong>概念层（亿元）</strong>：小金属概念 <strong>+28.29</strong>｜有色金属概念 +22.69｜稀土永磁 +21.58｜<strong>MLCC +20.93</strong>｜周期股 +18.17｜被动元件 +16.99｜稀缺资源 +11.70｜覆铜板 +9.50｜钴概念 +8.91｜钼概念 +8.26</li>
+</ul>
+<p><strong>AI 硬件三条主线的单日流出规模（概念口径）</strong>：<strong>CPO -161.40 亿</strong>（宽度 30/201）｜半导体产业 -133.65｜存储器 -108.89（34/194）｜先进封装 -90.99（37/186）｜光通信 -88.83｜HBM -25.35｜PCB -58.43。</p>
+<blockquote>
+<p><strong>关键判断：这是「单日兑现」还是「趋势转向」，看 5 日/20 日口径</strong>——</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>板块</th>
+<th>当日</th>
+<th>5 日</th>
+<th>20 日</th>
+<th>定性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半导体</td>
+<td><strong>-101.54</strong></td>
+<td><strong>+105.65</strong></td>
+<td><strong>+269.35</strong></td>
+<td>单日兑现，累积仍在</td>
+</tr>
+<tr>
+<td>通信设备</td>
+<td>-75.68</td>
+<td><strong>+104.44</strong></td>
+<td><strong>+95.87</strong></td>
+<td>同上</td>
+</tr>
+<tr>
+<td>CPO</td>
+<td><strong>-161.40</strong></td>
+<td><strong>+317.24</strong></td>
+<td><strong>+263.73</strong></td>
+<td>单日流出为 5 日流入的 51%，仍未逆转</td>
+</tr>
+<tr>
+<td>存储器</td>
+<td>-108.89</td>
+<td>+133.54</td>
+<td>+143.66</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>先进封装</td>
+<td>-90.99</td>
+<td>+137.65</td>
+<td><strong>+341.38</strong></td>
+<td>5 日仍大幅为正</td>
+</tr>
+<tr>
+<td>元件</td>
+<td>-23.45</td>
+<td><strong>+125.05</strong></td>
+<td><strong>+116.81</strong></td>
+<td>三周期仍正，今日跌幅最轻（-0.97%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论：一条主线要「转趋势」，需要连续 2-3 日在 5 日口径也转负。今日五大板块的 5 日、20 日全部为正</strong>，且 CPO/先进封装 5 日流入规模远超单日流出。<strong>定性为「兑现」，不是「撤退」。</strong></p>
+<p>⚠️ <strong>但宽度不给面子</strong>：半导体 183 只里只有 20 只红（10.9%），CPO 201 只里 30 只红（14.9%）。<strong>资金还留在板块里，但已经不再「买板块」，只买少数几只</strong>——这是主线内部开始分化的信号。</p>
+</blockquote>
+<h3>板块四档分类（核心输出）</h3>
+<h4>🔴 成熟上行趋势（优先做多方向）</h4>
+<p><strong>今日唯一「三周期全正 + 今日涨 + 宽度 ≥75%」的方向是被动元件链，不是 AI 算力：</strong></p>
+<ul>
+<li><strong>MLCC +2.29%</strong>（<strong>+20.93 亿</strong>，5 日 <strong>+50.59</strong> / 20 日 <strong>+4.80</strong>，宽度 <strong>23/30</strong>）——昀冢科技领涨涨停；催化为「AI 服务器需求 + 三星电机拒绝苹果降价」双重共振，<strong>是全市场 809 个概念中极少数三周期全正者</strong></li>
+<li><strong>被动元件 +1.13%</strong>（<strong>+16.99 亿</strong>，5 日 <strong>+46.70</strong> / 20 日 <strong>+2.36</strong>，24/47）——与 MLCC 同源，陶瓷基板 +0.49%（+7.48 亿，6/13，<strong>5 日 +25.84 / 20 日 +38.81</strong>，三周期全正）</li>
+<li><strong>覆铜板 +4.50%</strong>（<strong>+9.50 亿</strong>，5 日 <strong>+31.29</strong> / 20 日 -1.49，宽度 <strong>5/6 全红</strong>）——华正新材涨停；<strong>AI 硬件内部今日最强子分支</strong>，与 PCB 整链（-1.13%、-58.43 亿）形成鲜明反差</li>
+<li><strong>稀土永磁 +4.78%</strong>（<strong>+21.58 亿</strong>，5 日 <strong>+38.06</strong> / 20 日 -39.44，40/64）——中科磁业 20cm；<strong>高盛将 2027 年全球氧化镨钕供应缺口预测由 2,400 吨上调至 6,900 吨</strong>，并预计 2026-2030 连续五年供不应求（金融界 12-01）</li>
+<li><strong>小金属 +4.32%</strong>（<strong>+12.90 亿</strong>，5 日 +24.83 / 20 日 -46.78，20/27）——北方稀土 +10.01%；金属新材料 +3.16%（+4.99 亿，17/32）</li>
+<li><strong>铁路公路 +0.24%</strong>（+1.20 亿，5 日 +2.53 / 20 日 <strong>+11.92</strong>，17/33）——<strong>行业口径里仅有的 2 个「三周期全正且上涨」之一</strong>，防御属性在三周期维度上反而是最干净的</li>
+</ul>
+<blockquote>
+<p><strong>这一档的性质变了</strong>：11-30 的 🔴 是「AI 硬件全链三周期全正 + 宽度 95%」，今天的 🔴 是「<strong>资源涨价链 + 被动元件涨价链 + 防御</strong>」。<strong>AI 硬件退到 ⚠️ 档，不是因为逻辑坏了，而是因为宽度垮了。</strong></p>
+</blockquote>
+<h4>🚀 反转新启动候选</h4>
+<p><strong>特征：当日价涨 + 当日/5 日资金正，但 20 日仍为负——今日数量明显扩张，是本轮第一次「低位方向批量启动」：</strong></p>
+<ul>
+<li><strong>房地产开发 +1.15%</strong>（<strong>+5.82 亿</strong>，5 日 +8.91 / 20 日 <strong>-22.19</strong>，宽度 <strong>47/83</strong>）——万科 A 涨停、华远控股涨停、新大正涨停；港股融创 +25%、万科 H +14%、碧桂园 +11%</li>
+<li><strong>催化一（可验证）</strong>：百强房企前 11 月销售降幅收窄 0.4pt，深圳二手房上周成交环比 +52.5%（证券时报）</li>
+<li><strong>催化二（未证实）</strong>：市场流传「存量房贷利率下调」「地产扶持政策」两份截图，<strong>均无官方来源，仅作情绪变量处理</strong></li>
+<li><strong>催化三（可验证）</strong>：11-27 国常会「谋划出台增量政策」表述，光大证券 12-01 明确提示「风格从业绩导向转向政策预期，顺周期（基建/地产/内需）估值修复机会相对提升」</li>
+<li><strong>房地产服务 +3.79%</strong>（+0.86 亿，5 日 +2.45 / 20 日 -0.52，<strong>10/12</strong>）｜<strong>房屋租赁 +1.32%</strong>（+2.38 亿）｜<strong>租售同权 +1.07%</strong>（+4.50 亿）——地产链四个子概念同步启动</li>
+<li><strong>普钢 +2.04%</strong>（+1.79 亿，5 日 +3.69 / 20 日 -3.95，6/22）——包钢股份领涨；<strong>宽度仅 27%，是「指数涨、个股不涨」的典型</strong></li>
+<li><strong>煤炭开采 +0.79%</strong>（+2.16 亿，5 日 <strong>-6.68</strong> / 20 日 -40.73，20/26）——焦炭 11-30 报 2,070 元/吨、近 90 天 +5.61%；<strong>但 5 日资金仍为负，只能算「止跌」</strong></li>
+<li><strong>白酒Ⅱ +0.86%</strong>（<strong>+0.88 亿</strong>，5 日 +4.87 / 20 日 -24.89，13/19）——皇台酒业涨停；四川省商务厅启动 2026 川酒消费券发放平台遴选、摩根大通上调贵州茅台至超配（目标价 1,800 元）</li>
+<li><strong>生物制品 -0.55%</strong>（<strong>+3.72 亿</strong>，宽度 14/51）——<strong>价跌但资金逆势进</strong>，与 11-30「医药链普涨日无资金承接」完全反向；创新药 -1.04%（-6.46 亿）、化学制药 -1.17%（-8.15 亿）仍在流出，<strong>生物制品是医药内部唯一转正的分支</strong></li>
+</ul>
+<blockquote>
+<p><strong>这一档的判断标准收紧</strong>：考虑到今日「涨超 5% 家数骤降 88%」，地产/白酒/煤炭更可能是<strong>一日游避险</strong>而非换主线。<strong>验证点有两个</strong>：① 明日地产链能否连续第 2 日净流入（11-30 房地产已是 +8.91 的 5 日值，说明已连续 2 日）；② 国常会「增量政策」是否有可落地文件出台。<strong>在文件出台前，只做观察。</strong></p>
+</blockquote>
+<h4>⚠️ 反弹修复减仓信号</h4>
+<p><strong>AI 硬件全链今日集体进入本档——不是「逻辑坏了」，是「位置太高 + 宽度垮了 + 当日巨额流出」：</strong></p>
+<ul>
+<li><strong>半导体 -2.73%</strong>（<strong>-101.54 亿</strong>，5 日 +105.65 / 20 日 <strong>+269.35</strong>，宽度 <strong>20/183</strong>）——盛美上海 -8%、华海清科 -6%、寒武纪 -6%、燧原科技 -5%、芯源微 -5%、华虹 -5%；<strong>两日累计涨幅超 30% 后集中兑现</strong></li>
+<li><strong>通信设备 -4.16%</strong>（<strong>-75.68 亿</strong>，5 日 +104.44 / 20 日 +95.87，14/86）——光模块指数从涨近 2% 到跌超 1%；新易盛 -6%、中际旭创 -6%、天孚通信 -5%、光库科技 -6%</li>
+<li><strong>CPO -1.86%</strong>（<strong>-161.40 亿，全市场单概念最大流出</strong>，5 日 +317.24 / 20 日 +263.73，30/201）</li>
+<li><strong>存储器 -1.75%</strong>（-108.89 亿，34/194）｜<strong>先进封装 -1.85%</strong>（-90.99 亿，37/186）｜<strong>光通信 -1.46%</strong>（-88.83 亿，18/83）｜<strong>HBM -1.84%</strong>（-25.35 亿，9/53）</li>
+<li><strong>IT服务 -2.09%</strong>（-37.73 亿）｜<strong>消费电子 -2.59%</strong>（-29.22 亿，12/91）｜<strong>光学光电子 -2.42%</strong>（-16.93 亿，<strong>5 日 -3.23 / 20 日 -25.79，三周期全负</strong>）</li>
+<li><strong>元件 -0.97%</strong>（-23.45 亿，但 <strong>5 日 +125.05 / 20 日 +116.81，跌幅全行业最轻之一</strong>）——<strong>内部极端分化：MLCC +2.29%、覆铜板 +4.50% 逆势大涨，PCB -1.13%、被动元件整链却净流出</strong></li>
+<li><strong>人形机器人 -1.87%</strong>（<strong>-151.39 亿</strong>，5 日 +95.21 / 20 日 <strong>-271.95</strong>，82/464）——物理 AI 是今日重灾区：安培龙 -9%、宇树科技 -8%、上纬新材 -7%、绿的谐波 -5%；<strong>11-30 商务部/海关总署对部分腿式机器人相关物项实施出口管制，宇树海外收入占比超 40%</strong>（腾讯新闻 12-01）</li>
+<li><strong>贵金属 -0.52%</strong>（-0.39 亿，5 日 +10.57 / 20 日 +18.68，宽度 <strong>1/11</strong>）——<strong>金价 12-01 反弹 +1.05% 而 A股 贵金属 11 只里仅 1 只红</strong>，「海外商品涨、A股 资源股不跟」的背离连续第 4 个交易日</li>
+</ul>
+<blockquote>
+<p><strong>这一档最该注意的一条</strong>：<strong>元件（-0.97%）与半导体（-2.73%）、通信设备（-4.16%）的跌幅差达 3.2pt</strong>。同样是 AI 硬件，<strong>越靠上游材料（覆铜板/MLCC/被动元件）、越靠涨价逻辑，今日越抗跌；越靠算力叙事（CPO/光模块/存储），跌幅越深</strong>。这是市场在做「从叙事到涨价」的切换，不是「从 AI 到非 AI」的切换。</p>
+</blockquote>
+<h4>💤 放弃暂不做多</h4>
+<ul>
+<li><strong>证券Ⅱ -1.64%</strong>（<strong>-12.41 亿</strong>，宽度 <strong>1/48</strong>，5 日 +1.10 / 20 日 <strong>-95.43</strong>）——<strong>连续 2 日证伪「牛市旗手」</strong>：11-30 +0.04%（18/48）→ 今日 -1.64%（<strong>48 只里只有 1 只红</strong>）；融资新规落地次日不仅没补涨，反而领跌</li>
+<li><strong>数字媒体 -5.65%</strong>（<strong>-10.05 亿</strong>，宽度 <strong>0/14 全绿</strong>）｜<strong>影视院线 -4.66%</strong>（-6.66 亿，1/19）｜<strong>出版 -3.57%</strong>（-8.13 亿，4/29）｜<strong>广告营销 -3.44%</strong>（-12.33 亿，5/28）——<strong>传媒四子行业全线垫底</strong>，申万传媒 -3.61% 为一级行业最差</li>
+<li><strong>小家电 -4.52%</strong>（<strong>-10.18 亿</strong>，1/20，5 日 <strong>-22.54</strong> / 20 日 -26.94）｜<strong>黑色家电 -3.44%</strong>（-10.26 亿，1/9）——家电链连续失血</li>
+<li><strong>游戏Ⅱ -2.86%</strong>（-8.46 亿，<strong>0/26 全绿</strong>，20 日 <strong>-63.87</strong>）｜<strong>手游 -3.75%</strong>（-16.52 亿，5/58）｜<strong>云游戏 -3.80%</strong>（-29.16 亿，2/35）</li>
+<li><strong>光伏设备 -2.53%</strong>（-10.86 亿，9/67，5 日 -11.15 / 20 日 <strong>-37.05</strong>）——三周期全负</li>
+<li><strong>股份制银行 +0.32%</strong>（<strong>-6.65 亿</strong>，4/9，5 日 <strong>-29.83</strong> / 20 日 <strong>-52.80</strong>）——<strong>价格转红但资金继续流出，是「被动抗跌」不是「主动买」</strong></li>
+</ul>
+<h3>操作纪律</h3>
+<ol>
+<li><strong>今日是「切换日」，不是「加仓日」</strong>——三周期全正概念只剩 12 个（1.5%），意味着任何新增仓位都缺乏资金累积支撑。纪律上应<strong>降低换手、不做追涨</strong>，而非抄底。</li>
+<li><strong>不把「缩量回调」当「确认底部」</strong>——缩量只证明卖压不重，不证明买盘回来。真正的确认需要<strong>成交重回 2 万亿以上 + 上涨占比回到 50% 以上</strong>两个条件同时满足。</li>
+<li><strong>中证1000 距 MA20 仅 +0.46%，是最脆弱的一环</strong>——若明日小微盘续跌，会先破位；反之若小微盘先企稳，则说明筹码出清完成。</li>
+<li><strong>主线判断只看一个指标：半导体 5 日资金能否守住正数</strong>（今日 +105.65 亿）。若连续 2 日 5 日口径转负，则「兑现」升级为「撤退」。</li>
+<li><strong>低位方向（地产/白酒/煤炭）不追</strong>——今日是「政策预期 + 小作文」驱动，无文件落地前不具备趋势条件；且普钢宽度仅 27%、煤炭 5 日资金仍为负，内部质量并不好。</li>
+</ol>
+<hr />
+<h2 id="sec-二、宏观与全球市场"><span class="sec-emoji">📌</span>二、宏观与全球市场</h2>
+<h3>1. 中美利差走阔至 338bp，美元创 20 个月新高——外部分母继续收紧，A股 靠国内流动性单独支撑</h3>
+<p><strong>判断：美债收益率集体上行 + 美元指数创 20 个月新高，意味着全球风险资产的估值分母在「继续变贵」；A股 这两日的反弹完全靠国内政策与流动性，一旦国内政策进入空窗，就会重新暴露在这个外部压力下。</strong></p>
+<ul>
+<li><strong>美债（11-30 收盘）</strong>：10Y <strong>4.956%（+2.4bp）</strong>、2Y <strong>4.758%（+5.19bp）</strong>、30Y <strong>5.336%（+1.25bp）</strong>、5Y 4.783%（+4.1bp）；盘中 10Y 一度升至 4.98%（新华财经 / 华尔街见闻）</li>
+<li><strong>美元指数 104.389（+0.34%）</strong>，盘中一度升至 <strong>104.59，创 20 个月新高</strong>；USDCNH 6.6523、在岸 6.6528；美元兑日元 159.63</li>
+<li><strong>国内利率</strong>：10 年国债 <strong>1.57%</strong>（-1.55bp）→ <strong>中美 10Y 利差 = 4.956% − 1.57% = 338bp</strong>，为近一年高位</li>
+<li><strong>国内流动性</strong>：11-30 央行隔夜逆回购 <strong>1.397 万亿、净投放 3,135 亿</strong>；1 万亿 MLF 到期<strong>缩量续作 8,000 亿</strong>（「收长放短」）；<strong>同业活期存款利率 1.4% → 1.25%，今日（12-01）起执行</strong>（界面新闻 / 新浪财经）</li>
+<li><strong>加息定价</strong>：市场已充分定价 12 月加息 25bp，<strong>50bp 概率降至 3.9%</strong>（金瑞期货，12-01）；FOMC 12-08/09 已进入静默期</li>
+</ul>
+<blockquote>
+<p><strong>组合含义：</strong> 美元强 + 美债高 → ① 人民币计价 QDII 的净值被汇率吃掉一部分（今日 513300 -0.53%、159655 -0.57%，而纳指昨夜 +1.45%，除溢价收敛外，汇率也是原因之一）；② 港股的折现率压力大于 A股（恒科今日 -2.31% 即为佐证）；③ A股 的支撑完全来自国内（融资新规 + 同业存款降息 + 逆回购净投放），<strong>这是一条「内部政策 vs 外部利率」的拉锯线</strong>。</p>
+<p><strong>风险：</strong> 若 12-08/09 美联储会后表态偏鹰（点阵图上修），国内流动性宽松的边际效果会被抵消；反之若 12-05 非农走弱，美债回落会给 A股 一个外部顺风。</p>
+</blockquote>
+<h3>2. 隔夜美股：存储链爆发 +2.7%~+10%，但 A股 今日反向下跌——「利好被提前透支」而非「外围不认」</h3>
+<p><strong>判断：昨夜美股是给 A股 半导体的「助攻」，但 A股 11-30 已经把这套逻辑走完一遍，12-01 开盘发现「外围补涨的正是我昨天涨过的东西」，剩下唯一能做的就是兑现。这是理解今日半导体 -2.73% 的关键。</strong></p>
+<ul>
+<li><strong>美股 11-30 收盘</strong>：道 <strong>50,823.73（+0.10%）</strong>、纳 <strong>24,479.21（+1.45%）</strong>、标普 <strong>7,344.73（+0.65%）</strong>、<strong>费半 +2.74%</strong></li>
+<li><strong>存储链全线爆发</strong>：西部数据 / 希捷 <strong>+10% 以上</strong>、<strong>MU +6.72%</strong>、<strong>SKHY +6.66%</strong>、闪迪 +5.2%、<strong>RAM（2x 存储 ETF）+17.25%</strong>；光通讯 <strong>LITE +7.02%、COHR +8.42%</strong>；<strong>ALAB +6.00%、NBIS +6.56%、TSM +3.40%、AVGO +3.83%</strong></li>
+<li><strong>但英伟达仅 +1.35%（152.55）</strong>——黄仁勋国会闭门听证会持续压制；<strong>QCOM -4.7%</strong>、MSFT/AAPL 均跌超 1%</li>
+<li><strong>非半导体亮点</strong>：谷歌 <strong>+7.1%</strong>（YouTube 成为主要娱乐流媒体 + 新 Gemini 模型表现良好）、<strong>Anthropic +15.8%</strong>（12-01 纳入 MSCI 全球指数带来被动买盘，创 IPO 以来最高收盘）</li>
+<li><strong>催化</strong>：Omdia 预计 <strong>2026 年全球存储芯片市场规模约 9,700 亿美元、较 2025 年增长 330%</strong>；美光广岛厂全年 365 天 24 小时满产，客户仅能拿到所需量的约 50%（招银国际研究短评 12-01）</li>
+</ul>
+<blockquote>
+<p><strong>组合含义：</strong> 昨夜的美股给了一个「同链共振」的错觉。但今日 A股 半导体 -2.73%、CPO -1.86%、存储器 -1.75%——<strong>说明「同链共振」在 A股 已经提前完成（11-30 半导体 +7.62%），美股只是在补同一笔账</strong>。这也意味着：<strong>下一轮 A股 半导体的上涨，需要新的、A股 尚未定价的催化，而不是美股隔夜的涨幅。</strong></p>
+<p><strong>风险：</strong> 黄仁勋听证会（12-03 参议院出口管制听证）若释放收紧信号，会同时压制美股 AI 链与 A股 光模块/半导体；若仅做合规问询，则本轮反弹可延续。<strong>这是本周最大的单一变量。</strong></p>
+</blockquote>
+<h3>3. 港股跟随 A股 回落，恒科 -2.31% 跌幅是恒指的 5 倍——AI 硬件是全球同日的「共同回撤点」</h3>
+<p><strong>判断：恒指 -0.44%、恒科 -2.31%，与 A股 创业板 -2.88%、科创50 -3.54% 形成完美的「科技弹性同步回撤」图谱。说明今日不是中国特有的调整，而是全球 AI 硬件在 11-30 集体冲高后的统一喘息。</strong></p>
+<ul>
+<li><strong>港股 12-01</strong>：恒指 <strong>22,800.89（🟢-0.44%）</strong>、恒科 <strong>3,587.07（🟢-2.31%）</strong>；11-30 为恒指 +0.92%、恒科 +0.93%</li>
+<li><strong>南向资金（11-30）</strong>：净买入 <strong>+52.96 亿港元，连续第 2 日</strong>（港股通沪 +18.27、深 +34.69）；<strong>12-01 当日数据未获，不做推断</strong></li>
+<li><strong>外围 11-30</strong>：台湾加权 <strong>+4.61% 报 41,119.55</strong>（台积电 +5%、联发科 +9%、日月光 +10%）｜日经 <strong>+2.32% 报 60,070.75</strong>｜<strong>KOSPI +6.21% 报 5,221.17（连续两日反弹，SK海力士/三星领涨）</strong></li>
+<li>欧洲 11-30：DAX -0.27%、CAC -0.07%、富时 -0.03%，<strong>与亚洲的强势完全背离</strong></li>
+</ul>
+<blockquote>
+<p><strong>组合含义：</strong> 港股通持仓今日呈「结构性分化」——<strong>澜起 H +1.64%、建滔 +1.24%、灵宝 +0.35%、ASMPT +0.38%、南方东西 +0.51% 逆势收红，而金斯瑞 -4.58%、中芯 -4.31%、恒科 ETF -2.17% 领跌</strong>。<strong>这印证了「越靠涨价链（覆铜板/黄金）越抗跌、越靠算力叙事（中芯/生物）跌得越多」的当日主线。</strong></p>
+<p><strong>风险：</strong> 若南向资金转为净卖出，港股通的 ¥17.97 万现金会成为唯一缓冲；恒科扩容 12-07 生效前，被动资金仍有配置需求，是短期支撑。</p>
+</blockquote>
+<h3>4. 油金铜三者分化：油反弹但月线跌 20%、金反弹但月线连跌 3 个月、铜月线跌 14%——商品在「强美元 + 弱需求」里做技术性修复</h3>
+<p><strong>判断：今日商品反弹（金 +1.05%、银 +2.58%、布油 +1.45%、WTI +1.01%）不是基本面转好，是「跌多了 + 美元在 104.5 遇阻」的技术性修复。11 月的月度数据才是真相：油 -20%、金 -6.3%、铜 -14%。</strong></p>
+<ul>
+<li><strong>贵金属</strong>：伦敦金现 <strong>3,664.70（+1.05%）</strong>（12-01 19:31，腾讯），日内高 3,664.96 / 低 3,587.44；伦敦银 <strong>44.54（+2.58%）</strong>；11-30 COMEX 金 3,653.20（-0.42%）、<strong>11 月累跌 6.3%（连跌第 3 个月）</strong>、COMEX 银 43.18（-1.19%）、<strong>11 月跌 12.37%</strong></li>
+<li><strong>原油</strong>：布伦特 <strong>91.75（+1.45%）</strong>、WTI <strong>83.24（+1.01%）</strong>；<strong>11 月两油累计跌约 20%，为 2026 年 6 月以来首次月度下跌</strong>；伊拉克正与 OPEC 磋商，寻求将 2027 年配额提高至 <strong>590 万桶/日</strong>（新华财经 12-01）</li>
+<li><strong>工业金属</strong>：LME 铜 <strong>12,094 美元/吨（-156）</strong>，<strong>11 月累跌 14%，创 2011 年 9 月以来最大单月跌幅</strong>；LME 锌 3,617（+1.90%）、铝 2,797（+0.30%）、镍 15,740（-0.69%）</li>
+<li><strong>美元对商品的压制</strong>：金瑞期货明确指出「金银小幅回落主要受美元进一步走强及前期反弹后获利了结影响，美元指数一度升至 104.59 创 20 个月新高」（12-01）</li>
+</ul>
+<blockquote>
+<p><strong>组合含义：</strong> 今日 A股 小金属 +4.32%、稀土永磁 +4.78% 的领涨，与金价反弹、铜价止跌是同一件事的两面——<strong>但这是「技术性修复」驱动的资源股反弹，不是「需求周期上行」驱动的</strong>。灵宝黄金今日仅 +0.35%（金价 +1.05%），A股 贵金属板块 11 只里仅 1 只红——<strong>A股 资源股对海外商品的「T+1 抢跑、T+2 回吐」规律，今天第一次没有出现抢跑（因为金价是盘中才涨的）</strong>。</p>
+<p><strong>风险：</strong> 若 12-05 美国非农强劲，美元突破 105、金价回落至 3,600 下方，则今日的资源股反弹会在 2-3 个交易日内回吐；稀土永磁的独立逻辑（高盛上调缺口预测）不受金价影响，需分开对待。</p>
+</blockquote>
+<h3>5. 国内：融资新规首日融资余额 +569.83 亿，是「额度释放 → 杠杆意愿」时滞被缩短的第一个硬证据</h3>
+<p><strong>判断：11-30 融资余额单日增加 569.83 亿（环比 +2.7%），一举扭转了 11 月持续下滑的趋势。这是本轮反弹从「政策预期」变成「资金落地」最关键的一个数字，比指数涨跌幅重要得多。</strong></p>
+<ul>
+<li><strong>两融（11-30 收盘）</strong>：沪深两市融资余额 <strong>21,640.94 亿（+569.83 亿）</strong>；三大交易所合计 <strong>21,715.15 亿（+572.65 亿）</strong>——上交所 11,357.98 亿（+296.11）、深交所 10,282.96 亿（+273.72）、北交所 74.21 亿（+2.82）（证券时报 / 人民财讯 12-01）</li>
+<li><strong>对照 11-29</strong>：21,437.36 亿，为<strong>近一年最低</strong>、较 6-23 峰值回落 8,867 亿（-29%）、占流通市值 3% → 2.5%</li>
+<li><strong>规则</strong>：融资保证金比例 <strong>100% → 80%，11-30 起施行</strong>，理论释放增量资金近 <strong>4,000 亿</strong></li>
+<li><strong>11 月 PMI</strong>：制造业 <strong>49.4%（+0.1pt）</strong>、非制造业 49.7%（持平）、综合产出 <strong>50.0%（+0.3pt）</strong>；<strong>高技术制造业 50.9%（连续 22 个月扩张）</strong>、装备制造业 50.3%</li>
+<li><strong>其他国内</strong>：截至 11-30，A股 2026 年实际回购总额 <strong>1,658 亿创历史新高</strong>；分红 1.91 万亿、分红+回购/融资 = <strong>253.45%</strong>（历史第二高）；四部门发布《生物制造产业发展"十五五"规划》（2030 年产值较"十四五"末翻番）</li>
+<li><strong>⚠️ 未获数据</strong>：VIX 当日值（腾讯返回 9 月旧值，不采用）；南向资金 12-01 当日值</li>
+</ul>
+<blockquote>
+<p><strong>组合含义：</strong> 昨日报告把「两融能否见底回升」列为第一优先级待验证项，<strong>今日得到肯定答案</strong>——单日 +569.83 亿是 2026 年以来少见的量级（对照 11 月整月为净下降）。这解释了为什么 11-30 能放量到 2.35 万亿：<strong>不是存量换手，是真的有增量杠杆资金进场。</strong> 但要注意田利辉的提醒：「投资者加杠杆与否取决于预期中的赚钱效应，而非保证金比例本身」——<strong>今日的缩量回调如果延续 3 日以上，这批新增杠杆会成为新的不稳定筹码。</strong></p>
+<p><strong>风险：</strong> 两融余额已从 21,437 亿回到 21,641 亿，若本周回落至 21,400 亿下方，则「额度释放」被证伪；若继续冲上 22,000 亿，则反弹有第二段。</p>
+</blockquote>
+<hr />
+<h2 id="sec-三、持仓映射"><span class="sec-emoji">📌</span>三、持仓映射</h2>
+<blockquote>
+<p>持仓数据来源：A股/港股通 11-30 12:28 券商 App 实测（<strong>数量 1 日内，价格按 12-01 收盘重估</strong>）；美股四户 11-27 19:42 实测（<strong>价格按 11-30 收盘重估</strong>）。数据时效 ✅（均在 3 日内）。组合合计 <strong>≈¥127.1 万</strong>。</p>
+</blockquote>
+<h3>半导体设备（588710 科创半导体设备ETF · 今日 🟢-5.18%）</h3>
+<ul>
+<li><strong>今日信号</strong>：全仓最重的一只（占 A股 26.9%），单日 -5.18%，是本轮反弹以来最大单日跌幅。半导体板块 -2.73%、宽度 20/183（10.9%），设备子板块（盛美上海 -8%、华海清科 -6%、芯源微 -5%）跌幅大于板块。</li>
+<li><strong>方向含义</strong>：<strong>「跌的是位置，不是基本面」</strong>——20 日资金仍 <strong>+269.35 亿</strong>、5 日 +105.65 亿，均为正；催化仍在（宇树科技 CEO 称「芯片产能远远不够，未来需求数十倍增长」、国产 MFC/压电陶瓷加速突破）。但 <strong>11-30 单日加仓 66,700 股（+190%）买在 0.791 均价，今日即回撤至 0.806（浮盈 +1.90%，从 +4.36% 收窄 2.5pt）</strong>——这是「右侧追高」的典型代价。</li>
+<li><strong>风险</strong>：若半导体 5 日资金连续 2 日转负、或板块跌破 60 日线，则「兑现」升级为「趋势破坏」；588710 距其自身 MA20 已从 +14.4% 降至约 +9%，回踩空间仍存。</li>
+</ul>
+<h3>光模块 / CPO（515880 通信ETF · 今日 🟢-3.94%）</h3>
+<ul>
+<li><strong>今日信号</strong>：CPO 概念单日 <strong>-161.40 亿</strong>（全市场单概念最大流出）、通信设备 -75.68 亿、光通信 -88.83 亿；中际旭创 -6%、新易盛 -6%、天孚 -5%。</li>
+<li><strong>方向含义</strong>：5 日口径 CPO 仍 <strong>+317.24 亿</strong>、20 日 +263.73 亿——<strong>单日流出规模仅为 5 日流入的 51%，未构成逆转</strong>。但「套牢盘太多、走势颠簸」是客观约束（中际旭创/新易盛上方历史套牢区密集）。<strong>出口管制与黄仁勋听证是这条链的长期压制项</strong>，不因一日涨跌改变。</li>
+<li><strong>风险</strong>：12-03 参议院出口管制听证若收紧，CPO/光模块是首当其冲的板块；515880 今日 -3.94% 但仍在成本 0.429 上方（现价 0.439，浮盈 +2.33%）。</li>
+</ul>
+<h3>存储 / 封测（澜起 H 06809 +1.64%、中芯 00981 -4.31%、ASMPT 00522 +0.38%）</h3>
+<ul>
+<li><strong>今日信号</strong>：<strong>极端分化</strong>——昨夜美股存储链 +6%~+10%（MU +6.72%、SKHY +6.66%、西数/希捷 +10%），但 A/H 存储今日反向下跌（存储器 -1.75%、-108.89 亿；长鑫存储 -1.72%、-21.56 亿）；<strong>澜起 H 逆势 +1.64% 至 173.40，是港股通 9 只里最强的一只</strong>，且 H 股相对 A股 已呈溢价。</li>
+<li><strong>方向含义</strong>：<strong>存储是本轮最「透支」的分支</strong>——Omdia 的 9,700 亿美元/330% 增长预期、美光满产 50% 供给缺口，这些催化在 11-30 已经被 A股 定价完毕。中芯 -4.31% 是「算力叙事」端的代表，跌幅与半导体板块同步。<strong>ASMPT +0.38% 抗跌</strong>，因其更靠「封装设备 + 涨价」而非「算力叙事」。</li>
+<li><strong>风险</strong>：若 2027-2028 传统 DRAM 价格如部分机构预期下跌，则存储链的估值会被打折；澜起 H 的 +40.1%（摊薄成本口径）已进入 +30% 止盈档，但<strong>该成本为券商摊薄值（123.775 远低于成交价），不可作为真实浮盈判断</strong>。</li>
+</ul>
+<h3>PCB / 覆铜板（建滔积层板 01888 · 今日 🔴+1.24%）</h3>
+<ul>
+<li><strong>今日信号</strong>：<strong>覆铜板 +4.50%（+9.50 亿，5/6 全红）、5 日 +31.29 亿</strong>，是全市场今日最强子分支之一；华正新材涨停、双星新材涨停。而 PCB 整链 -1.13%（-58.43 亿）。</li>
+<li><strong>方向含义</strong>：<strong>这是今日最有信息量的一处"逆势"</strong>——同样是 AI 硬件，上游材料（覆铜板/MLCC/被动元件）逆势大涨，中游板厂（PCB）净流出。<strong>说明资金在做「从叙事到涨价」的切换：有涨价函、有供给约束的环节被买，靠算力叙事撑估值的环节被卖。</strong> 建滔作为覆铜板龙头，今日 +1.24% 且成本 25.498、现价 26.180（浮盈 +2.67%），是港股通里质量最好的逆势标的。</li>
+<li><strong>风险</strong>：覆铜板 20 日资金 -1.49 亿（刚转正），涨价函能否落地到 Q4 财报是关键；建滔仅占港股通 6.1%，敞口偏小。</li>
+</ul>
+<h3>生物医药（金斯瑞 01548 -4.58%、百济 06160 -0.08%）</h3>
+<ul>
+<li><strong>今日信号</strong>：金斯瑞昨日 +6.66% 后今日 -4.58% 回吐（成本 31.868、现价 30.780，浮亏 -3.4%）；百济几乎平盘（261.40）。板块层面：生物制品 -0.55% 但<strong>资金 +3.72 亿逆势进</strong>，创新药 -1.04%（-6.46 亿）、化学制药 -1.17%（-8.15 亿）仍在流出。</li>
+<li><strong>方向含义</strong>：<strong>生物制品是医药内部唯一转正的分支</strong>，但金斯瑞所属的「生命科学工具/CRO 上游」并不在此列（CRO -2.49%、-5.57 亿）。金斯瑞占港股通 28.8%，仍是第一大权重，<strong>单一标的主导账户的问题（11-30 从 51.1% 降到 29.2%）今日被动回升</strong>。</li>
+<li><strong>风险</strong>：百济 +49.2%（摊薄成本 175.231）、已进入 +30% 止盈档，需按实际成交价重算后再判档位；金斯瑞回吐说明「超跌反弹」在生物医药上也不连续。</li>
+</ul>
+<h3>黄金（灵宝黄金 03330 · 今日 🔴+0.35%）</h3>
+<ul>
+<li><strong>今日信号</strong>：金价 12-01 反弹 <strong>+1.05% 至 3,664.70</strong>，但灵宝仅 +0.35%、A股 贵金属板块 -0.52%（<strong>宽度 1/11，11 只里仅 1 只红</strong>）。</li>
+<li><strong>方向含义</strong>：<strong>「商品涨、股票不涨」的背离连续第 4 日</strong>。原因有二：① A股/港股 金矿股在 11 月已提前定价过金价高点（金 11 月跌 6.3%，但金矿股跌幅更大）；② 美元 104.4 强势压制金价上行空间，市场不敢给金矿股估值溢价。灵宝成本 15.050、现价 14.470，浮亏 -3.9%，是港股通里唯一浮亏的周期股。</li>
+<li><strong>风险</strong>：若金价失守 3,600、或 12-05 非农强劲推动美元破 105，则金矿股会二次探底。</li>
+</ul>
+<h3>QDII 三只（513300 -0.53%、159655 -0.57%、159866 -0.20%）</h3>
+<ul>
+<li><strong>今日信号</strong>：纳指昨夜 <strong>+1.45%</strong>，但 513300 今日 <strong>-0.53%</strong>、159655 -0.57%——<strong>「外盘涨、QDII 跌」= 溢价收敛</strong>。三只合计 ¥16.4 万、占 A股 53.6%，是账户最大的一块。</li>
+<li><strong>方向含义</strong>：11-30 报告已提示「QDII 溢价风险未评估」，今日出现第一次实质性收敛。叠加人民币 6.6528、美元 104.4 强势，<strong>QDII 的人民币计价净值被汇率反向抵消</strong>。</li>
+<li><strong>风险</strong>：若溢价继续收敛 3-5%，即便纳指不跌，QDII 也会单独下跌；这是「用 QDII 代替美股」的结构性成本。</li>
+</ul>
+<hr />
+<h2 id="sec-🚦纪律检查·2026-1"><span class="sec-emoji">📌</span>🚦 纪律检查 · 2026-12-01</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>状态</th>
+<th>数值</th>
+<th>提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>利润红线</strong></td>
+<td>🔴</td>
+<td>安全垫 <strong>≈ -¥95.0 万</strong>（距 ¥20 万红线），累计利润 ≈ <strong>-¥75 万</strong></td>
+<td>连续第 <strong>24</strong> 日；较 11-30 的 -98.4 万<strong>改善 ¥3.4 万</strong>（美股四户 +¥2.36 万为主）</td>
+</tr>
+<tr>
+<td><strong>止盈触及</strong></td>
+<td>🟡</td>
+<td><strong>-25% 档 4 只</strong>：MRVL -35.7% / MSTR -48.1% / GDXU -47.6% / RAM -49.5%；<strong>+30% 档 2 只</strong>：百济 +49.2% / 澜起H +40.1%</td>
+<td>从 11-30 的 <strong>7 只/7 条收敛到 4 只/4 条</strong>——<strong>MU（-26.8%→-20.9%）、GOOX（-27.7%→-21.0%）、TWST（-23.8%→-23.0%）三只因美股反弹退出档位</strong>；两个 +30% 均为摊薄成本口径，<strong>不可直接当作真实浮盈</strong></td>
+</tr>
+<tr>
+<td><strong>A股杠杆</strong></td>
+<td>🟢</td>
+<td><strong>零负债</strong>、担保品比例 -100%、仓位 <strong>88.2%</strong>（现金 ¥4.10 万）、可用保证金 ¥31.4 万</td>
+<td>零负债 + 仓位 &lt;130% ✅；⚠️ <strong>可用保证金 ¥31.4 万 ≈ 总资产 0.9 倍，视为不存在</strong></td>
+</tr>
+<tr>
+<td><strong>美股大号（IB）</strong></td>
+<td>🟢</td>
+<td>NLV <strong>$22.26K</strong>、市值 $34.76K、<strong>缓冲 37.9%</strong>、杠杆 <strong>1.56x</strong></td>
+<td>缓冲从 11-27 的 35.2% <strong>升至 37.9%</strong>（11-30 半导体反弹贡献）；SMA 远高于 0 ✅</td>
+</tr>
+<tr>
+<td><strong>美股小号（IB）</strong></td>
+<td>🟢</td>
+<td>NLV <strong>$7.32K</strong>、<strong>无负债</strong>、缓冲 <strong>75.6%</strong></td>
+<td>结构上不可强平；MRVL 仍占 48.5%（-35.7%），是净值波动主源</td>
+</tr>
+<tr>
+<td><strong>富途 6008</strong></td>
+<td>🟢</td>
+<td>净值 <strong>$10.76K</strong>、小额融资 -$597、缓冲 <strong>23.5%</strong>、风控「安全」</td>
+<td>GDXU 已清零、TQQQ 41 股（+2.6%）、EWZ 55 股</td>
+</tr>
+<tr>
+<td><strong>富途 7339</strong></td>
+<td>🟢</td>
+<td>净值 <strong>$13.12K</strong>、融资 -$897、缓冲 <strong>20.8%</strong>、风控「安全」</td>
+<td>缓冲 20.4%→20.8%；<strong>GDXU 仍剩 33 股（$1,889，100% 保证金、零缓冲贡献）——清掉可再释放约 $1,889</strong></td>
+</tr>
+<tr>
+<td><strong>港股现金</strong></td>
+<td>🟢</td>
+<td>可用 <strong>¥179,665</strong>（≈HK$21.1 万）、仓位 <strong>67.0%</strong></td>
+<td>远超 HK$5,000 阈值</td>
+</tr>
+<tr>
+<td><strong>板块集中度</strong></td>
+<td>🟡</td>
+<td><strong>半导体 ≈31.8%</strong>（A/港股 ¥16.7 万 + 美股 ¥23.8 万）；<strong>AI 硬件 ≈36.8%</strong></td>
+<td>半导体 30%→31.8%（美股半导体反弹所致），逼近 50% 🟡 阈值；单一标的最大者为 <strong>金斯瑞 28.8%</strong>（港股通内）</td>
+</tr>
+<tr>
+<td><strong>数据时效</strong></td>
+<td>🟢</td>
+<td>A股/港股通：数量 <strong>11-30 12:28（1 日内）</strong>、价格 <strong>12-01 收盘</strong>；美股：数量 11-27、价格 <strong>11-30 收盘</strong></td>
+<td>连续 11 日的过期问题已解决（11-30 起）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>组合结构（12-01 收盘重估）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>账户</th>
+<th>总资产</th>
+<th>市值（仓位）</th>
+<th>当日变动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A股（平安「融资8888」）</td>
+<td><strong>¥346,406</strong>（无负债，现金 ¥40,953）</td>
+<td><strong>¥305,452（88.2%）</strong></td>
+<td>🟢 <strong>-¥3,559</strong>（-1.15%）</td>
+</tr>
+<tr>
+<td>港股通（平安 …2342）</td>
+<td><strong>¥544,954</strong>（无负债，现金 ¥179,666）</td>
+<td><strong>¥365,288 = HK$429,802（67.0%）</strong></td>
+<td>🟢 <strong>-¥3,981</strong>（-1.08%）</td>
+</tr>
+<tr>
+<td>美股四户（IB 大/小 + 富途 6008/7339）</td>
+<td><strong>$53,464 ≈ ¥379,592</strong></td>
+<td><strong>$67,311</strong></td>
+<td>🔴 <strong>+$3,328 ≈ +¥23,626</strong>（+6.6%）</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>≈¥127.10 万</strong></td>
+<td>—</td>
+<td><strong>🔴 +¥1.61 万（+1.29%）</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>今日组合的核心矛盾</strong>：<strong>A股 + 港股通 双双下跌（-¥7,540），全靠美股昨夜 +6.6% 撑住整个组合的正收益</strong>。这不是「配置有效」，而是「时区错位」——<strong>A/H 的跌幅会在今夜美股体现，或在明日的 A/H 补跌中体现</strong>。11-30 报告里的「有效权益暴露 82.2%」今日第一次接受检验：暴露度高 → 波动同步放大。</p>
+</blockquote>
+<h3>单标的今日表现（12-01 收盘）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标的</th>
+<th>收盘</th>
+<th>涨跌</th>
+<th>成本</th>
+<th>浮盈%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>588710 科创半导体设备ETF</td>
+<td>¥0.806</td>
+<td>🟢<strong>-5.18%</strong></td>
+<td>0.791</td>
+<td><strong>+1.90%</strong></td>
+</tr>
+<tr>
+<td>515880 通信ETF</td>
+<td>¥0.439</td>
+<td>🟢-3.94%</td>
+<td>0.429</td>
+<td>+2.33%</td>
+</tr>
+<tr>
+<td>513300 纳斯达克ETF</td>
+<td>¥2.623</td>
+<td>🟢-0.53%</td>
+<td>2.581</td>
+<td>+1.63%</td>
+</tr>
+<tr>
+<td>159655 标普500ETF</td>
+<td>¥1.918</td>
+<td>🟢-0.57%</td>
+<td>1.909</td>
+<td>+0.47%</td>
+</tr>
+<tr>
+<td>159866 日经ETF</td>
+<td>¥1.512</td>
+<td>🟢-0.20%</td>
+<td>1.525</td>
+<td>-0.85%</td>
+</tr>
+<tr>
+<td>300058 蓝色光标</td>
+<td>¥12.18</td>
+<td>🟢<strong>-6.16%</strong></td>
+<td>14.695</td>
+<td><strong>-17.11%</strong></td>
+</tr>
+<tr>
+<td>06809 澜起科技(H)</td>
+<td>HK$173.40</td>
+<td>🔴<strong>+1.64%</strong></td>
+<td>123.775</td>
+<td>+40.1%（摊薄）</td>
+</tr>
+<tr>
+<td>01888 建滔积层板</td>
+<td>HK$26.18</td>
+<td>🔴+1.24%</td>
+<td>25.498</td>
+<td>+2.67%</td>
+</tr>
+<tr>
+<td>00522 ASMPT</td>
+<td>HK$92.65</td>
+<td>🔴+0.38%</td>
+<td>95.618</td>
+<td>-3.10%</td>
+</tr>
+<tr>
+<td>03330 灵宝黄金</td>
+<td>HK$14.47</td>
+<td>🔴+0.35%</td>
+<td>15.050</td>
+<td>-3.85%</td>
+</tr>
+<tr>
+<td>03441 南方东西精选</td>
+<td>HK$13.81</td>
+<td>🔴+0.51%</td>
+<td>13.736</td>
+<td>+0.54%</td>
+</tr>
+<tr>
+<td>06160 百济神州</td>
+<td>HK$261.40</td>
+<td>🟢-0.08%</td>
+<td>175.231</td>
+<td>+49.2%（摊薄）</td>
+</tr>
+<tr>
+<td>03033 南方恒生科技</td>
+<td>HK$3.514</td>
+<td>🟢-2.17%</td>
+<td>3.910</td>
+<td>-10.13%</td>
+</tr>
+<tr>
+<td>00981 中芯国际</td>
+<td>HK$53.30</td>
+<td>🟢<strong>-4.31%</strong></td>
+<td>57.762</td>
+<td>-7.73%</td>
+</tr>
+<tr>
+<td>01548 金斯瑞生物科技</td>
+<td>HK$30.78</td>
+<td>🟢<strong>-4.58%</strong></td>
+<td>31.868</td>
+<td>-3.41%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>A股 6 只全部收绿、港股通 9 只里 5 红 4 绿</strong>——A股 的 100% 下跌 vs 港股通的 55% 上涨，说明 <strong>A股 持仓（半导体设备 + 通信 + QDII）全部落在今日最弱的三个方向上</strong>。300058 蓝色光标 -6.16% 已从 -12.69% 扩大到 <strong>-17.11%</strong>，是 A股 唯一深亏个股。</p>
+</blockquote>
+<hr />
+<h2 id="sec-五、数据速览"><span class="sec-emoji">📊</span>五、数据速览</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>变化</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上证综指</td>
+<td><strong>3,653.22</strong></td>
+<td>🟢-0.58%</td>
+<td>westock-data</td>
+</tr>
+<tr>
+<td>深证成指</td>
+<td>11,001.46</td>
+<td>🟢-1.37%</td>
+<td>westock-data</td>
+</tr>
+<tr>
+<td>创业板指</td>
+<td><strong>2,469.09</strong></td>
+<td>🟢<strong>-2.88%</strong></td>
+<td>westock-data</td>
+</tr>
+<tr>
+<td>科创50</td>
+<td>1,371.68</td>
+<td>🟢<strong>-3.54%</strong></td>
+<td>westock-data</td>
+</tr>
+<tr>
+<td>沪深300</td>
+<td>4,082.27</td>
+<td>🟢-0.78%</td>
+<td>westock-data</td>
+</tr>
+<tr>
+<td>两市成交额</td>
+<td><strong>1.90 万亿</strong></td>
+<td><strong>-4,242 亿（-18.3%）</strong></td>
+<td>westock-data</td>
+</tr>
+<tr>
+<td>上涨占比</td>
+<td><strong>27.47%</strong></td>
+<td>前日 87.6%</td>
+<td>westock-data</td>
+</tr>
+<tr>
+<td>涨停 / 跌停</td>
+<td><strong>65 / 16</strong></td>
+<td>前日 226 / 0</td>
+<td>东方财富池</td>
+</tr>
+<tr>
+<td>行业主力净额</td>
+<td><strong>-546.33 亿</strong></td>
+<td>前日 +467.72 亿</td>
+<td>腾讯财经</td>
+</tr>
+<tr>
+<td>三周期全正概念</td>
+<td><strong>12 个 / 809</strong></td>
+<td>前日 110 个</td>
+<td>腾讯财经（本报告计算）</td>
+</tr>
+<tr>
+<td>融资余额（11-30）</td>
+<td><strong>21,640.94 亿</strong></td>
+<td><strong>+569.83 亿</strong></td>
+<td>证券时报</td>
+</tr>
+<tr>
+<td>10Y 美债</td>
+<td><strong>4.956%</strong></td>
+<td>+2.4bp</td>
+<td>新华财经</td>
+</tr>
+<tr>
+<td>2Y 美债</td>
+<td>4.758%</td>
+<td>+5.19bp</td>
+<td>新华财经</td>
+</tr>
+<tr>
+<td>30Y 美债</td>
+<td>5.336%</td>
+<td>+1.25bp</td>
+<td>新华财经</td>
+</tr>
+<tr>
+<td>美元指数</td>
+<td><strong>104.389</strong></td>
+<td>+0.34%（盘中 104.59 创 20 个月新高）</td>
+<td>新华财经</td>
+</tr>
+<tr>
+<td>USDCNH</td>
+<td>6.6523</td>
+<td>+28 点</td>
+<td>新华财经</td>
+</tr>
+<tr>
+<td>伦敦金现</td>
+<td><strong>3,664.70</strong></td>
+<td>🔴+1.05%</td>
+<td>腾讯财经</td>
+</tr>
+<tr>
+<td>伦敦银</td>
+<td>44.54</td>
+<td>🔴+2.58%</td>
+<td>腾讯财经</td>
+</tr>
+<tr>
+<td>布伦特原油</td>
+<td><strong>91.75</strong></td>
+<td>🔴+1.45%</td>
+<td>腾讯财经</td>
+</tr>
+<tr>
+<td>WTI 原油</td>
+<td>83.24</td>
+<td>🔴+1.01%</td>
+<td>腾讯财经</td>
+</tr>
+<tr>
+<td>纳指（11-30）</td>
+<td>24,479.21</td>
+<td>🔴+1.45%</td>
+<td>新华财经</td>
+</tr>
+<tr>
+<td>标普500（11-30）</td>
+<td>7,344.73</td>
+<td>🔴+0.65%</td>
+<td>新华财经</td>
+</tr>
+<tr>
+<td>费半（11-30）</td>
+<td>—</td>
+<td>🔴+2.74%</td>
+<td>中信期货</td>
+</tr>
+<tr>
+<td>恒生指数</td>
+<td>22,800.89</td>
+<td>🟢-0.44%</td>
+<td>腾讯财经</td>
+</tr>
+<tr>
+<td>恒生科技</td>
+<td>3,587.07</td>
+<td>🟢<strong>-2.31%</strong></td>
+<td>腾讯财经</td>
+</tr>
+<tr>
+<td>11 月制造业 PMI</td>
+<td><strong>49.4%</strong></td>
+<td>+0.1pt</td>
+<td>国家统计局</td>
+</tr>
+<tr>
+<td>10Y 国债（中国）</td>
+<td>1.57%</td>
+<td>-1.55bp</td>
+<td>同花顺</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-六、附录：信息来源"><span class="sec-emoji">📎</span>六、附录：信息来源</h2>
+<p><strong>数据源：</strong></p>
+<ul>
+<li><strong>westock-data</strong>：市场概览（trade / updown / interval / technical）、涨跌分布（changedist）——指数涨跌、成交额、涨跌家数、MA5/10/20、布林带、RSI、MACD</li>
+<li><strong>腾讯财经公开接口</strong>：行业/概念板块涨跌幅与主力资金（124 个行业 / 809 个概念，当日/5 日/20 日三周期）、个股与指数实时快照、伦敦金/银、布伦特/WTI</li>
+<li><strong>东方财富</strong>：涨停池 / 跌停池（<code>tc</code> 字段）</li>
+<li><strong>新华财经 / 华尔街见闻 / 中信期货</strong>：美股收盘、美债收益率、美元指数、商品月度统计</li>
+<li><strong>证券时报 / 人民财讯</strong>：两融余额（沪深/三所分项）</li>
+<li><strong>界面新闻 / 新浪财经 / 金融界 / 腾讯新闻</strong>：A股 收评、政策（融资新规、同业存款利率、国常会）、MLCC 与稀土催化、板块异动归因</li>
+<li><strong>国家统计局</strong>：11 月 PMI 分项</li>
+<li><strong>招银国际研究短评（12-01）</strong>：Omldia 存储市场预测、美光广岛厂产能情况、港股行业结构</li>
+</ul>
+<p><strong>时效标注：</strong></p>
+<ul>
+<li>A股 / 港股：<strong>2026-12-01 收盘</strong>（腾讯快照时间戳 16:08–16:14）</li>
+<li>美股：<strong>2026-11-30 收盘</strong>（12-01 尚未开盘）</li>
+<li>商品：<strong>2026-12-01 19:31 实时</strong></li>
+<li>两融：<strong>2026-11-30 收盘</strong>（交易所 T+1 披露）</li>
+<li>持仓：A股/港股通数量为 <strong>11-30 12:28</strong>、美股数量为 <strong>11-27</strong>，价格均按最近收盘重估</li>
+</ul>
+<p><strong>未获数据（如实标注，不做推断）：</strong></p>
+<ul>
+<li>VIX 当日值（接口返回 9 月旧值，不采用）</li>
+<li>南向资金 12-01 当日净买入（仅获 11-30 的 +52.96 亿）</li>
+<li>12-01 全A 涨跌中位数与平均值（接口未提供，仅用区间分布替代）</li>
+<li>美股大号 SPX DELTA（IB 组合页未提供该项）</li>
+</ul>
+<p><strong>免责声明：</strong> <em>本报告基于公开资料客观整理，仅供学习参考，不构成任何投资建议。市场有风险，投资需谨慎。</em></p>
+  </article>
+
+  <div class="toolbar" style="margin-top:18px;justify-content:center;animation:none;opacity:1">
+    <a class="back-link" href="../index.html">← 返回列表</a>
+  </div>
+
+  <footer class="footer">
+    <p><span class="hl">🦅 华尔街之鹰</span> · 由 <span class="lotus">🪷 小荷</span> 自动整理</p>
+    <p>数据来源：westock-data 行情 / 证券时报 / 同花顺 / 研报 / 404K 知识库 · 板块雷达 × 市场简报 合并版</p>
+    <p class="warn">⚠️ 本报告仅供信息参考，不构成任何投资建议。市场有风险，投资需谨慎。</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // 阅读进度条
+  var bar = document.getElementById('progressBar');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  // 表格横向滚动（兜底，若渲染时未包裹）
+  document.querySelectorAll('.content table').forEach(function(t){
+    if (!t.parentNode.classList.contains('table-wrap')) {
+      var w = document.createElement('div');
+      w.className = 'table-wrap';
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
